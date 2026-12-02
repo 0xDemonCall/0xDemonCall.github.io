@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESEARCH_PROJECTS, SITE } from '../site.config';
+---
+
+<BaseLayout title="Research" description="0xDemonCall 公开红队工具与底层研究项目">
+  <section class="page-head">
+    <h1 class="page-title">Research</h1>
+    <p class="page-desc">
+      公开在 GitHub 的红队工具原型、系统调用研究、调试器扩展与终端检测观测项目。
+    </p>
+  </section>
+
+  <section class="section-block" style="margin-top: 32px;">
+    <ul class="project-list">
+      {
+        RESEARCH_PROJECTS.map((project) => (
+          <li class="project-item">
+            <a
+              class="project-link"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="project-name">{project.name}</span>
+              <span class="project-lang">{project.lang}</span>
+              <span class="project-summary">{project.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section-block">
+    <div class="prose" style="margin-top: 0;">
+      <h2>使用边界</h2>
+      <p>
+        上述代码与技术文档均面向授权红队演练、蓝队检测规则验证与安全机理研究。请勿将任何 PoC 或工具用于未授权目标。
+      </p>
+      <p>
+        完整仓库列表见 <a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/0xDemonCall</a>。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

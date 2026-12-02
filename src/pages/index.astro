@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESEARCH_PROJECTS, SITE } from '../site.config';
+import { formatDate, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const categories = ['All', ...Array.from(new Set(posts.map((p) => p.data.category)))];
+---
+
+<BaseLayout description={SITE.description}>
+  <section class="intro">
+    <h1 class="intro-title">{SITE.handle}</h1>
+    <p class="intro-summary">
+      {SITE.tagline}
+      记录对抗场景下的底层机制拆解、防御观测分析与自研工程实践，所有研究仅用于授权评估与安全防御建设。
+    </p>
+    <div class="intro-links">
+      <a class="inline-link" href={SITE.github} target="_blank" rel="noopener noreferrer">
+        github.com/0xDemonCall
+      </a>
+      <a class="inline-link" href="/writeups">全部文章</a>
+      <a class="inline-link" href="/research">研究项目</a>
+      <a class="inline-link" href="/rss.xml">RSS</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="writeups-heading">
+    <div class="section-head">
+      <h2 id="writeups-heading" class="section-title">Writeups</h2>
+      <div class="filter-bar" role="group" aria-label="按分类筛选文章">
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter={cat}
+              aria-pressed={cat === 'All' ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="entry-list" id="post-list">
+      {
+        posts.map((post) => (
+          <li class="entry-item" data-category={post.data.category}>
+            <a class="entry-link" href={`/posts/${post.id}`}>
+              <time class="entry-date" datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
+              <span class="entry-main">
+                <span class="entry-title">{post.data.title}</span>
+                <span class="entry-desc">{post.data.description}</span>
+              </span>
+              <span class="entry-cat">{post.data.category}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section-block" aria-labelledby="research-heading">
+    <div class="section-head">
+      <h2 id="research-heading" class="section-title">Selected Research</h2>
+      <a class="inline-link" href="/research">查看全部</a>
+    </div>
+
+    <ul class="project-list">
+      {
+        RESEARCH_PROJECTS.slice(0, 5).map((project) => (
+          <li class="project-item">
+            <a
+              class="project-link"
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="project-name">{project.name}</span>
+              <span class="project-lang">{project.lang}</span>
+              <span class="project-summary">{project.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const items = document.querySelectorAll<HTMLLIElement>('#post-list .entry-item');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'All';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        items.forEach((item) => {
+          const match = selected === 'All' || item.dataset.category === selected;
+          item.hidden = !match;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

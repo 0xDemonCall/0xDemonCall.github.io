@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout title="About" description="关于 0xDemonCall 与研究方向说明">
+  <section class="page-head">
+    <h1 class="page-title">About</h1>
+    <p class="page-desc">
+      {SITE.handle} 的个人技术博客，记录进攻性安全研究、Windows 底层机制与工程化工具实现。
+    </p>
+  </section>
+
+  <article class="prose">
+    <h2>研究方向</h2>
+    <ul>
+      <li>Windows Internals：系统调用机制、进程保护（PPL）、内核回调与句柄/令牌边界。</li>
+      <li>防御对抗与检测观测：用户态 Hook 分析、调用栈伪造、EDR 遥测链路与无侵入式内省。</li>
+      <li>红队工程化：C / C++ / Zig / Go 编写的轻量载荷原型、调试自动化（x64dbg MCP）与内网纵深工具。</li>
+    </ul>
+
+    <h2>写作原则</h2>
+    <p>
+      尽量只写经过本地实验环境验证的机制拆解与复现细节，把假设、观测证据、检测侧视角和局限性一并写清楚，避免搬运二手结论。
+    </p>
+
+    <h2>免责声明</h2>
+    <blockquote>
+      <p>
+        本站所有文章、代码片段与开源项目仅用于安全研究、授权渗透测试与检测能力验证。阅读或使用相关内容时，请严格遵守所在司法管辖区的法律法规。
+      </p>
+    </blockquote>
+
+    <h2>联系与订阅</h2>
+    <ul>
+      <li>
+        GitHub：<a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/0xDemonCall</a>
+      </li>
+      <li>
+        RSS：<a href="/rss.xml">0xDemonCall.github.io/rss.xml</a>
+      </li>
+    </ul>
+  </article>
+</BaseLayout>
