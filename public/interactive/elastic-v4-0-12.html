@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>攻击方战术技术、Elastic 补盲与开源工具特征全景图谱 v4.0（12阶段全量整合版）</title>
+  <title>攻击方战术技术与开源工具特征全景图谱 v4.0</title>
   <style>
     :root {
       --bg-main: #090d16;
@@ -656,13 +656,13 @@
         </div>
         <div>
           <div class="brand-title">
-            攻击方战术技术、Elastic 补盲与开源工具特征全景图谱 v4.0
-            <span class="badge-v4">12阶段全量 · 5级零截断 · 91工具</span>
+            攻击方战术技术与开源工具特征全景图谱 v4.0
+            <span class="badge-v4">12阶段全量 · 5级零截断 · 120工具</span>
           </div>
           <div class="stats-inline">
             <span>阶段: <strong>12</strong></span>
             <span>技术族: <strong id="st-l3">0</strong></span>
-            <span>底层细节: <strong id="st-l4">0</strong> (Elastic补盲 <strong id="st-gap" class="amber">0</strong>)</span>
+            <span>底层细节: <strong id="st-l4">0</strong></span>
             <span>开源工具: <strong id="st-l5" class="purple">0</strong></span>
             <span>规则/特征进度: <strong id="st-pct" class="emerald">0%</strong></span>
           </div>
@@ -675,7 +675,7 @@
           <button id="tab-matrix" class="tab-btn" onclick="switchView('matrix')">12阶段全景矩阵</button>
           <button id="tab-hub" class="tab-btn" onclick="switchView('hub')">开源工具特征库</button>
           <button id="tab-chain" class="tab-btn" onclick="switchView('chain')">实战攻击链沙盘</button>
-          <button id="tab-antiedr" class="tab-btn" onclick="switchView('antiedr')">反EDR对抗 & 补盲总览</button>
+          <button id="tab-antiedr" class="tab-btn" onclick="switchView('antiedr')">反EDR 6层架构对抗</button>
         </div>
         <button class="btn" onclick="exportData('json')">JSON</button>
         <button class="btn btn-cyan" onclick="exportData('md')">Markdown</button>
@@ -692,10 +692,9 @@
       <div id="tree-workspace" class="tree-workspace">
         <div class="tree-toolbar">
           <div class="tb-group">
-            <input id="tree-search" class="input-sm" style="width:240px;" type="text" placeholder="搜索 LSASS / 土豆 / QoS / io_uring / BYOVM / TOCTOU..." />
+            <input id="tree-search" class="input-sm" style="width:240px;" type="text" placeholder="搜索 LSASS / 土豆 / ADSync / 9秒窗 / OLLVM / fscan..." />
             <select id="tree-filter" class="input-sm" onchange="onTreeFilterChange()">
               <option value="all">全部节点</option>
-              <option value="gap">仅看 Elastic 补盲</option>
               <option value="hasTool">仅看已关联工具</option>
               <option value="Windows">平台: Windows</option>
               <option value="Linux">平台: Linux</option>
@@ -744,7 +743,6 @@
               <option value="wip">开发中</option>
               <option value="done">已上线</option>
             </select>
-            <button id="mx-gap-btn" class="btn btn-amber inactive" onclick="toggleMxGap()">★ 仅看 Elastic 补盲</button>
             <button id="mx-star-btn" class="btn" onclick="toggleMxStar()">☆ 仅看收藏</button>
           </div>
           <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);">
@@ -767,14 +765,14 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <input id="hub-search" class="input-sm" style="width:220px;" type="text" placeholder="搜索工具名、UUID、管道、API..." />
             <select id="hub-fam" class="input-sm" onchange="renderHub()">
-              <option value="all">全部家族 (91)</option>
+              <option value="all">全部家族 (120)</option>
               <option value="土豆提权家族">土豆提权家族 (12)</option>
-              <option value="LSASS与凭据提取">LSASS与凭据提取 (13)</option>
+              <option value="LSASS与凭据提取">LSASS与凭据提取 (16)</option>
               <option value="Kerberos与AD域攻防">Kerberos与AD域攻防 (5)</option>
-              <option value="反EDR/BYOVD与免杀">反EDR/BYOVD与免杀 (26)</option>
-              <option value="初始访问与执行">初始访问与执行 (10)</option>
-              <option value="C2/代理与横向移动">C2/代理与横向移动 (7)</option>
-              <option value="信息收集与持久化">信息收集与持久化 (16)</option>
+              <option value="反EDR/BYOVD与免杀">反EDR/BYOVD与免杀 (36)</option>
+              <option value="初始访问与执行">初始访问与执行 (13)</option>
+              <option value="C2/代理与横向移动">C2/代理与横向移动 (8)</option>
+              <option value="信息收集与持久化">信息收集与持久化 (28)</option>
               <option value="数据外泄与破坏">数据外泄与破坏 (2)</option>
             </select>
             <select id="hub-lang" class="input-sm" onchange="renderHub()">
@@ -822,14 +820,14 @@
       </div>
     </section>
 
-    <!-- 视图 5：反 EDR 6 层对抗 & Elastic 补盲总览 -->
+    <!-- 视图 5：反 EDR 6 层架构对抗 -->
     <section id="view-antiedr" class="view-pane">
       <div class="scroll-page">
         <h2 style="font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;">反 EDR 6 层架构对抗总览（含网络静音、队列破坏、BYOVM 与 Agent 自身防护）</h2>
         <div id="layer-stack" class="layer-stack"></div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:15px;font-weight:700;color:#fcd34d;">Elastic Security 视角高价值补盲清单 (<span id="gap-list-count">0</span> 项)</h2>
+          <h2 style="font-size:15px;font-weight:700;color:#fda4af;">高强度反 EDR 对抗技术速查（5★ 重点对抗节点：<span id="high-evasion-count">0</span> 项）</h2>
           <span style="font-size:12px;color:var(--text-muted);">点击「在拓扑树中定位」可直接跳转并展开至对应工具节点</span>
         </div>
         <div id="gap-grid" class="gap-grid"></div>
@@ -874,7 +872,7 @@
         id: 'TA0043', name: 'TA0043 侦察与踩点', color: '#64748b',
         groups: [
           {
-            id: 'L3-01', name: '外部暴露面、云租户与钓鱼基建踩点',
+            id: 'L3-01', name: '外部资产测绘、云租户枚举与钓鱼踩点',
             details: [
               d4('D001', '边界端口/Web 指纹探测与云租户对象枚举 (Entra ID / 存储桶)', 'T1595', ['Windows', 'Linux', 'Cloud'], 4, 1, true, '主动测绘公网暴露面、VPN/Web 组件版本，或枚举云身份租户对象与公开存储桶。', '利用高并发扫描器识别边界薄弱服务，或借云发现接口批量枚举有效账号与配置错误的云存储。', '关联边界高频扫描源、云身份日志中异常全量目录查询及陌生来源 API 凭据调用。', '边界流量基线 / 云控制面审计日志'),
               d4('D002', 'OSINT 组织画像测绘与仿冒钓鱼基础设施构造', 'T1589', ['Cloud'], 5, 2, false, '搜集企业员工邮箱、技术栈与供应商关系，并注册高相似度仿冒域名与 SSL 证书。', '结合公开代码库与社工信息定制定向钓鱼剧本，搭建反向代理或载荷分发基础设施。', '结合威胁情报监控新注册品牌相似域名、终端首次访问异常新域名及蜜罐文档触发。', 'DNS 解析审计 / 终端网络信誉情报')
@@ -889,15 +887,16 @@
             id: 'L3-02', name: '钓鱼容器、MotW 剥离与安装器滥用',
             details: [
               d4('D003', 'ISO / VHD / LNK 挂载容器与 HTML Smuggling', 'T1566', ['Windows'], 4, 3, false, '利用前端脚本本地组装磁盘镜像容器或快捷方式绕过邮件网关。', '诱导用户双击挂载磁盘镜像并执行隐藏快捷方式拉起载荷。', '监控非管理员挂载镜像事件以及从新挂载卷派生脚本/可执行进程。', '镜像挂载事件 / 进程创建树'),
-              d4('D004', 'Mark-of-the-Web (MotW) 剥离与 WebDAV/Search-ms 诱导', 'T1553', ['Windows'], 4, 4, true, '清除互联网下载来源标记，或滥用远程搜索协议直接执行外部载荷。', '利用特种归档或外部 WebDAV 共享使载荷免受受保护视图限制。', '检测浏览器/邮件客户端落地文件缺失来源标记及资源管理器访问外部 WebDAV。', '文件微过滤 ADS / 网络外联审计'),
-              d4('D005', 'ClickOnce / MSIX / AppInstaller 签名安装器投递', 'T1204', ['Windows'], 4, 4, true, '滥用现代系统应用安装协议从远程静默部署并启动恶意组件。', '借助合法打包格式与盗用代码签名绕过基础静态拦截。', '监控应用安装宿主从非常规外部地址拉取包并派生异常子进程。', '进程创建回调 / 代码签名信誉校验')
+              d4('D004', 'MotW 标记剥离与 Search-ms / WebDAV 远程诱导', 'T1553', ['Windows'], 4, 4, true, '剥离互联网来源标记或滥用系统搜索协议与外部 WebDAV 共享诱导直接运行远程载荷。', '通过特定归档剥离 Zone.Identifier 或构造 .search-ms 指向公网 WebDAV 共享，规避本地落盘与安全警告。', '监控 WebClient 向非常规公网 IP 发起 WebDAV 请求，以及打开 .search-ms 派生异常进程。', 'WebClient 网络遥测 / 文件微过滤'),
+              d4('D005', 'ClickOnce / MSIX / AppInstaller 签名安装器滥用', 'T1204', ['Windows'], 4, 4, true, '滥用合法应用打包安装协议 (.appinstaller / .application) 投递远程载荷。', '借助 dfsvc.exe 或 AppInstaller.exe 从外部拉取并静默执行低信誉签名组件。', '监控应用安装宿主从非常规公网域名下载载荷、派生子进程或加载未签名模块。', '进程血缘树 / 证书信誉审计')
             ]
           },
           {
             id: 'L3-03', name: '现代身份劫持与边界漏洞突破',
             details: [
-              d4('D006', 'AiTM 中间人会话劫持与 OAuth Device Code 钓鱼', 'T1539', ['Cloud'], 5, 4, true, '通过反向代理实时截获已过 MFA 的会话 Cookie，或诱导设备码授权。', '受害者完成正常认证后，攻击者直接复用会话令牌访问云端业务。', '检测同一会话令牌短时间内跨网络/跨设备指纹瞬移与异常设备码授权。', '云端会话日志 / 条件访问遥测'),
-              d4('D007', 'Web 边界反序列化 RCE 与内存马 / Webshell', 'T1190', ['Windows', 'Linux'], 4, 4, false, '利用应用漏洞执行系统命令或在中间件内存动态注册隐蔽路由。', '通过应用服务进程派生命令行解释器或注入动态内存过滤器。', '在主机层严格阻断 Web 中间件派生交互式 Shell 并检测异常内存路由。', '进程血缘树 / 运行时 RASP 遥测')
+              d4('D006', 'AiTM 反向代理劫持会话 Cookie 与 OAuth 设备码钓鱼', 'T1539', ['Cloud'], 5, 4, true, '绕过多因素认证，通过中间人代理实时截获已认证会话令牌或诱骗设备码授权。', '受害者在仿冒登录页或官方设备码授权页完成认证后，攻击者直接接管云端会话令牌。', '监测同一会话令牌短时间跨 ASN/设备指纹跳跃，以及异常来源的 OAuth 设备码授权流。', '云身份登录日志 / 终端 DNS 信誉'),
+              d4('D007', '边界 Web / VPN 漏洞突破、Webshell 与内存马', 'T1190', ['Windows', 'Linux'], 4, 4, false, '利用公网暴露应用或边界设备漏洞获取初始执行权限，并植入加密 Webshell 或无文件内存马。', '通过反序列化/命令注入在中间件内动态注册恶意 Filter/Servlet 或直接执行系统命令。', '强制监控 java/w3wp/php-fpm/nginx 等 Web 进程派生 cmd/powershell/sh/bash 交互子进程。', '进程父子血缘基线 / RASP 运行时扫描'),
+              d4('D090', 'Quishing 邮件内嵌二维码跨设备钓鱼 (绕过企业终端 EDR 边界)', 'T1566.002', ['Cloud'], 5, 4, true, '将恶意登录/AiTM 链接编码进邮件内嵌二维码图片，既躲过邮件文本链接扫描，又诱导员工用未装企业 EDR 的个人手机扫码完成认证劫持。', '邮件安全网关难以解析图片中隐藏的目标 URL；员工使用个人移动端扫码后直接脱离企业代理与终端 EDR 视野，配合反向代理或 OAuth 授权完成账号接管。', '邮件网关引入图片 OCR/二维码解码检测；在云身份 IdP 侧强制执行受管设备合规校验 (Conditional Access) 与抗钓鱼 FIDO2 认证，监测企业账号在非受管移动设备上突然完成高危登录。', '邮件二维码解码 / IdP 非受管设备登录审计 / FIDO2')
             ]
           }
         ]
@@ -910,14 +909,16 @@
             details: [
               d4('D008', '非托管 PowerShell (Unmanaged PS) 绕过控制台监控', 'T1059', ['Windows'], 5, 4, true, '在普通进程内直接加载自动化引擎执行脚本，完全不启动官方控制台进程。', '利用公共语言运行时宿主托管系统自动化库，绕过针对标准进程名的规则。', '在模块加载回调中监控非官方宿主进程加载 System.Management.Automation。', '模块加载回调 / CLR ETW'),
               d4('D009', '.NET Assembly / Shellcode 内存反射加载 (Donut/CLR)', 'T1620', ['Windows'], 5, 4, true, '将托管程序集或原生可执行体转为位置无关代码在匿名内存中直接运行。', '无需文件落盘即可在宿主进程中解密并执行完整工具集。', '审计非托管进程异常加载 CLR 运行时与无磁盘映像支撑的可执行内存页。', 'CLR 加载遥测 / 内存行为扫描'),
-              d4('D010', 'WMI / CIM 方法调用与脚本解释器混淆执行', 'T1047', ['Windows'], 4, 3, false, '通过管理宿主代理创建无血缘子进程，或执行编码混淆脚本。', '切断攻击发起者与载荷的直接父子链，配合编码参数逃避正则匹配。', '重点审计 WmiPrvSE.exe 派生命令行/脚本及高熵混淆脚本块日志。', '进程创建回调 / PowerShell 4104')
+              d4('D010', 'WMI / CIM 方法调用与脚本解释器混淆执行', 'T1047', ['Windows'], 4, 3, false, '通过管理宿主代理创建无血缘子进程，或执行编码混淆脚本。', '切断攻击发起者与载荷的直接父子链，配合编码参数逃避正则匹配。', '重点审计 WmiPrvSE.exe 派生命令行/脚本及高熵混淆脚本块日志。', '进程创建回调 / PowerShell 4104'),
+              d4('D070', 'Linux 无文件内存执行 (memfd_create / 内存临时卷)', 'T1620', ['Linux'], 5, 4, true, '直接在内存匿名文件描述符或内存挂载点中加载执行 ELF 二进制，全程规避磁盘落地查杀。', '通过匿名内存映射创建可执行映像并交由内核加载，避开基于磁盘落盘的传统文件扫描。', '通过 eBPF/LSM 监控异常进程调用内存文件创建接口并立即执行，以及内存临时目录中启动未知二进制。', 'Linux eBPF LSM / 进程执行路径审计'),
+              d4('D089', '编译器级静态免杀管线 (OLLVM + 加密 PE 自映射) 与模块化 PIC 反射加载器 (UDRL / Kayn / Crystal Palace)', 'T1027', ['Windows', 'Linux'], 5, 5, true, '通过 LLVM IR 级代码变形彻底洗白静态字节码特征，并借助新一代解耦式位置无关反射加载器在内存自映射后自毁加载器痕迹。', '① 使用 OLLVM 控制流平坦化 (-fla)、虚假控制流 (-bcf)、指令替换 (-sub) 与基本块拆分 (-split) 配合加密 PE 内存自映射或加壳，使传统静态 YARA 字节码与哈希直接失效；② 新一代 UDRL / Prepended (Kayn) / Crystal Palace PIC Loader 将加载器与能力 DLL 解耦，运行后抹除加载器内存页并模块化挂接休眠与栈伪造钩子。', '不要仅依赖静态字节码特征！EDR 规则必须向运行时行为、动态解析导出表/重定位特征、线程起始地址位于无磁盘映射私有内存 (MEM_PRIVATE) 及敏感系统调用栈回溯倾斜，结合静态 PE 节区异常熵值/控制流复杂度启发式评分联动触发内存扫描。', 'MEM_PRIVATE 线程入口审计 / 行为启发式 / 内存映射自检')
             ]
           },
           {
             id: 'L3-05', name: '可信签名组件与办公加载项执行',
             details: [
-              d4('D011', 'LOLBins 签名二进制代理执行 (Rundll32/MSBuild/Mavinject)', 'T1218', ['Windows'], 4, 4, false, '借用系统自带高信誉工具代理加载脚本、编译任务或注入动态库。', '利用白名单信任关系规避基础应用控制策略。', '建立高危系统工具异常参数基线，重点阻断非常规父进程与远程 URL 参数。', '命令行审计 / 应用控制基线'),
-              d4('D012', '办公套件宏、Excel XLL 插件与远程模板注入', 'T1204', ['Windows'], 4, 3, true, '借助表格原生插件或文档远程模板在打开文档时静默加载代码。', '避开传统宏拦截策略，利用受信任文档格式触发二进制或脚本执行。', '监控办公进程加载非受控路径 XLL 插件、访问外部模板或派生子进程。', '父子进程树 / 文件微过滤')
+              d4('D011', 'LOLBins 签名代理执行 (MSBuild / Mavinject / Rundll32 / Regsvr32)', 'T1218', ['Windows'], 4, 4, true, '利用操作系统自带合法签名二进制文件代理编译、注入或拉取远程脚本，规避应用白名单。', '借助高信誉系统工具执行异常远程 URL 参数、临时目录脚本或内联编译任务。', '收敛非开发终端编译工具权限，建立高危系统代理工具参数黑名单与异常父子血缘基线。', '命令行审计 / 应用控制策略'),
+              d4('D012', '办公文档宏、Excel XLL 插件与 Word 远程模板注入', 'T1204', ['Windows'], 4, 3, true, '利用混淆办公宏、原生 XLL 动态库或远程模板拉取机制在打开文档瞬间触发代码执行。', '借助办公进程加载非受控路径外挂组件或派生脚本解释器执行后续阶段载荷。', '在内核进程创建回调中严厉阻断办公软件派生脚本/命令行子进程，审计非受控目录 XLL 加载。', '进程创建回调 / 办公模块加载审计')
             ]
           }
         ]
@@ -930,7 +931,8 @@
             details: [
               d4('D013', '自启动键值、系统服务与 WMI 永久事件订阅', 'T1547', ['Windows'], 4, 3, false, '修改登录自启项、注册高权系统服务或写入永久管理事件订阅。', '确保系统重启或特定系统事件触发时自动无文件唤醒后门载荷。', '通过注册表回调与 WMI 事件审计实时拦截未签名程序写入持久化项。', '注册表回调 / WMI 5861 / SCM 日志'),
               d4('D014', '隐藏计划任务 (删除 SD 安全描述符 / COM Handler)', 'T1053', ['Windows'], 5, 4, true, '删除计划任务安全描述符使其在常规列表中隐身，或使用无命令行组件处理器。', '高权限抹除任务树安全描述符键值，或借组件对象动态库触发驻留。', '比对注册表任务树与任务文件一致性，监控删除 SD 键值与 COM 任务。', '注册表回调 / 任务调度日志'),
-              d4('D015', 'COM/CLSID 劫持、IFEO 静默退出与 AppDomainManager 注入', 'T1546', ['Windows'], 5, 4, true, '通过用户级组件覆盖、进程退出监控或托管应用域配置劫持合法程序启动。', '利用系统配置优先顺序让合法签名程序启动时自动加载恶意动态库。', '监控 HKCU CLSID 覆盖、SilentProcessExit 写入及 .config 异常落盘。', '注册表回调 / 模块签名校验')
+              d4('D015', 'COM/CLSID 劫持、IFEO 静默退出与 AppDomainManager 注入', 'T1546', ['Windows'], 5, 4, true, '通过用户级组件覆盖、进程退出监控或托管应用域配置劫持合法程序启动。', '利用系统配置优先顺序让合法签名程序启动时自动加载恶意动态库。', '监控 HKCU CLSID 覆盖、SilentProcessExit 写入及 .config 异常落盘。', '注册表回调 / 模块签名校验'),
+              d4('D086', '绕过 Autoruns 的冷门 Windows 持久化 (IFEO VerifierDlls / Port Monitor / W32Time / 锁屏辅助功能 / Office Test / 环境变量 AppDomain)', 'T1547', ['Windows'], 5, 5, true, '避开常规 Run 键与标准巡检清单，利用系统服务扩展、应用校验器、锁屏免认证入口或纯环境变量实现极隐蔽持久化。', '① IFEO 设置 GlobalFlag=0x100 + VerifierDlls (默认绕过 Sysinternals Autoruns 展示)；② Print Port Monitor (Control\\Print\\Monitors 随 spoolsv.exe 以 SYSTEM 加载) 与 W32Time\\TimeProviders 时间提供程序 DLL；③ 锁屏辅助功能 (sethc/utilman/osk) 劫持在锁屏或 RDP 界面免认证弹 SYSTEM Shell；④ Office Test 注册表 (T1137.002，零管理员权限) 与纯环境变量 APPDOMAIN_MANAGER_ASM 注入 (无需落盘 .config 文件)。', '在内核注册表回调 (CmRegisterCallbackEx) 中将 VerifierDlls、Print\\Monitors、W32Time\\TimeProviders、sethc/utilman IFEO、Office Test 及敏感用户环境变量 (APPDOMAIN_MANAGER_ASM/COMPLUS_Version) 全部纳入高危实时拦截清单，并校验 spoolsv.exe/svchost.exe 加载模块的数字签名。', 'CmRegisterCallbackEx 扩展持久化监控 / 模块签名审计 / 环境变量审计')
             ]
           },
           {
@@ -939,7 +941,13 @@
               d4('D016', '影子账户 RID 劫持、AdminSDHolder 与 DCShadow', 'T1098', ['Windows', 'AD'], 5, 4, true, '篡改本地账户标识映射、域权限模板或临时伪造域控注入持久后门。', '在底层目录或账户库植入隐蔽权限，绕过常规管理员组盘点。', '审计 SAM 注册表直接写入、AdminSDHolder ACL 变更及异常域控复制源。', 'AD 审计日志 / SAM 保护回调'),
               d4('D017', 'Linux Systemd / Cron / SSH 公钥持久化', 'T1053', ['Linux'], 3, 2, false, '向定时任务、系统守护单元或授权公钥文件写入维持控制项。', '利用标准运维配置机制在服务器重启后自动拉起反向连接。', '通过文件完整性监控审计定时目录、服务单元目录与公钥文件修改。', 'Linux Auditd / eBPF 文件监控'),
               d4('D018', 'Linux PAM 认证后门与 /etc/ld.so.preload 全局劫持', 'T1556', ['Linux'], 5, 5, true, '替换系统认证模块窃取口令，或配置全局动态库预加载注入所有进程。', '在系统库加载链最前端植入恶意共享对象，实现隐蔽驻留与进程隐藏。', '严格监控 PAM 模块目录与全局预加载配置文件变更及异常 .so 加载。', 'eBPF 模块监控 / FIM 完整性校验'),
-              d4('D019', '内核 Rootkit 与 eBPF 恶意挂载隐蔽驻留', 'T1014', ['Linux'], 5, 5, true, '通过内核模块或恶意 eBPF 程序拦截系统调用以隐藏进程和网络连接。', '在内核层篡改目录遍历与网络读取结果，使传统用户态工具失明。', '监控未签名内核模块加载与非授权进程调用 bpf() 挂载追踪点/网络钩子。', 'Linux 内核模块签名 / bpf 系统调用审计')
+              d4('D019', '内核 Rootkit 与 eBPF 恶意挂载隐蔽驻留', 'T1014', ['Linux'], 5, 5, true, '通过内核模块或恶意 eBPF 程序拦截系统调用以隐藏进程和网络连接。', '在内核层篡改目录遍历与网络读取结果，使传统用户态工具失明。', '监控未签名内核模块加载与非授权进程调用 bpf() 挂载追踪点/网络钩子。', 'Linux 内核模块签名 / bpf 系统调用审计'),
+              d4('D071', 'Linux udev 规则、Shell Profile、MOTD 与 Git Hook 隐蔽驻留', 'T1547', ['Linux'], 4, 3, true, '避开常见定时任务，滥用硬件热插拔规则、登录欢迎脚本或研发配置钩子实现低频触发驻留。', '借由系统设备事件、用户交互登录或代码仓库操作自动拉起隐蔽后门脚本。', '将设备规则目录、全局环境初始化脚本与登录提示脚本目录纳入文件完整性监控，审计异常写入。', 'Linux FIM / eBPF 文件写监控'),
+              d4('D072', 'Linux Systemd Generator 与云原生静态 Pod / 镜像后门驻留', 'T1543', ['Linux', 'Cloud'], 5, 4, true, '利用服务配置动态生成器或容器节点静态清单目录，实现重启与重建后的高隐蔽自愈驻留。', '在系统重载服务配置或节点守护进程轮询清单目录时自动拉起持久化工作负载。', '监控系统服务生成器目录与容器静态清单目录的非授权文件创建，校验容器镜像签名一致性。', 'FIM 完整性审计 / 容器运行时策略校验'),
+              d4('D077', 'OpenSSH 合法配置寄生 (AuthorizedKeysCommand / ForceCommand 后门)', 'T1098.004', ['Linux', 'Cloud'], 5, 4, true, '不替换二进制文件也不建新服务，仅在 sshd_config 中配置扩展指令，在任意 SSH 认证触发时静默执行载荷。', '在 OpenSSH 配置文件中添加 AuthorizedKeysCommand 或 ForceCommand 指向隐蔽脚本，平时零异常进程，每次远程连接尝试（即使认证失败）均由高权 sshd 瞬间触发。', '对 /etc/ssh/sshd_config 及 sshd_config.d/ 启用强 FIM 监控，建立 sshd 派生非常规脚本或外联子进程的父子血缘告警基线。', 'SSH 配置 FIM / eBPF 进程血缘基线'),
+              d4('D078', 'Linux NSS 共享库劫持 (/etc/nsswitch.conf + libnss_*.so)', 'T1574.006', ['Linux'], 5, 5, true, '规避被重点盯防的 /etc/ld.so.preload，转向名称服务切换配置注册自定义共享库实现高频自动加载。', '在 /etc/nsswitch.conf 中追加自定义名称服务模块并植入对应 libnss_*.so，系统内任何进程执行域名解析或用户身份查询时均会自动加载执行恶意共享库。', '将 /etc/nsswitch.conf 与系统共享库目录纳入 FIM 保护，通过 eBPF 模块加载回调监测进程加载无包管理器归属的异常 libnss_*.so。', 'NSS 配置 FIM / eBPF 共享库归属校验'),
+              d4('D079', 'Linux binfmt_misc 解释器注册与 initramfs 启动镜像植入', 'T1542', ['Linux'], 5, 5, true, '利用内核二进制格式处理器注册隐蔽触发器，或将持久化载荷直接打入早期启动镜像在 EDR 启动前完成加载。', '向 /proc/sys/fs/binfmt_misc 注册特定文件魔数触发器；或重打包 /boot/initrd.img（initramfs）在根文件系统挂载及终端安全代理拉起之前提前接管系统。', '审计向 binfmt_misc 虚拟文件系统的非授权写入；对 /boot 启动分区与 initramfs 镜像启用基线哈希校验及安全启动/内核度量 (IMA/TPM)。', 'binfmt_misc 写入审计 / /boot FIM 与 IMA 度量'),
+              d4('D087', 'Pre-OS 固件级持久化 (UEFI Bootkit / ESP 篡改) 与云 IAM 持久化 (Access Key / OAuth / 联邦信任)', 'T1542.003', ['Windows', 'Linux', 'Cloud'], 5, 5, true, '跨越操作系统边界向固件/引导分区植入跨重装持久化，或在云控制面植入静态密钥与隐蔽联邦信任维持长期权限。', '① 篡改 EFI 系统分区 (ESP) 引导加载程序或 SPI 闪存固件植入 UEFI Bootkit，在操作系统内核与 EDR 加载前接管控制权且无视重装系统；② 云端为高权 IAM 账号追加 Access Key、给高权 OAuth/Entra ID 应用添加新客户端密钥或篡改联邦身份信任策略实现脱机持久化。', '强制开启 UEFI Secure Boot、TPM 度量启动与固件保护，监控非系统更新进程挂载并写入 EFI 系统分区 (mountvol / \\Device\\HarddiskVolume)；云侧联动 XDR 实时审计 IAM CreateAccessKey、AddKeyCredential、UpdateAssumeRolePolicy 与 OAuth 应用凭据变更。', 'UEFI Secure Boot / ESP 卷写入监控 / 云 IAM 控制面审计')
             ]
           }
         ]
@@ -962,7 +970,8 @@
               d4('D024', 'UAC 白名单劫持、Mock 受信目录与 CMSTP COM 提权', 'T1548', ['Windows'], 4, 4, true, '篡改自动提权程序协议键值、构造伪造系统目录或调用高权组件静默提权。', '绕过用户账户控制确认弹窗，由中等完整性进程静默提升至管理员上下文。', '关联协议键值篡改、异常空格目录创建与自动提权白名单程序派生命令行。', '注册表回调 / 进程完整性审计'),
               d4('D025', 'Windows 内核漏洞与 BYOVD 内核令牌替换提权', 'T1068', ['Windows'], 5, 5, true, '利用内核越界缺陷或脆弱签名驱动直接替换当前进程权限结构为系统权限。', '绕过所有用户态权限检查，直接在内核态覆盖进程令牌指针。', '在驱动加载回调拦截已知脆弱驱动清单，并监测无认证来源的进程令牌突变。', '驱动加载黑名单 / 内核令牌监控'),
               d4('D026', 'ADCS 证书模板缺陷提权 (ESC1 / ESC4 / ESC8)', 'T1649', ['AD'], 5, 4, true, '利用域证书模板配置缺陷或认证中继申请域管身份证书实现域内提权。', '通过请求自定义主体名称证书或篡改模板权限直接换取域管认证票据。', '审计证书颁发日志中的异常主体请求、模板权限修改与中继特征。', 'ADCS 审计事件 / 域认证日志'),
-              d4('D027', 'Linux SUID / Capabilities / Sudoers 与内核提权', 'T1068', ['Linux'], 4, 3, false, '利用错误配置的提权位、文件能力集或内核缺陷提升至 Root 权限。', '通过特权位程序逃逸至交互式终端或触发本地内核漏洞获取最高权限。', '比对进程真实用户与有效用户差异，监控特权程序派生异常 Shell。', 'eBPF 进程凭据追踪 / Auditd')
+              d4('D027', 'Linux SUID / Capabilities / Sudoers 与内核提权', 'T1068', ['Linux'], 4, 3, false, '利用错误配置的提权位、文件能力集或内核缺陷提升至 Root 权限。', '通过特权位程序逃逸至交互式终端或触发本地内核漏洞获取最高权限。', '比对进程真实用户与有效用户差异，监控特权程序派生异常 Shell。', 'eBPF 进程凭据追踪 / Auditd'),
+              d4('D073', 'Linux 容器逃逸与命名空间突破 (特权容器 / 容器套接字 / cgroups)', 'T1611', ['Linux', 'Cloud'], 5, 5, true, '在云原生 Linux 宿主机上突破容器隔离边界，借高危挂载或过高能力集获取宿主机控制权。', '滥用暴露的容器控制套接字、敏感宿主机目录挂载或命名空间切换能力在宿主机上下文执行载荷。', '监测容器进程异常访问控制套接字、尝试挂载宿主机设备或跨命名空间切换行为，强制收敛特权容器配置。', '容器运行时审计 / eBPF LSM 命名空间监控')
             ]
           }
         ]
@@ -974,7 +983,8 @@
             id: 'L3-10', name: '用户态 EDR Hook 绕过与遥测致盲',
             details: [
               d4('D028', 'NTDLL Unhooking 与 Direct/Indirect Syscalls 绕过用户态钩子', 'T1106', ['Windows'], 5, 5, false, '重映射干净系统核心库或动态推算系统调用号直接进入内核，跳过用户态监控。', '清除或绕开安全代理在用户态关键函数入口布设的跳转钩子。', '核心拦截下沉内核回调，在内核遥测中校验敏感调用的返回地址与栈帧合法性。', '内核 ETW-TI / 调用栈回溯校验'),
-              d4('D029', 'AMSI / ETW 内存 Patch 与 HWBP + VEH 无补丁绕过', 'T1562', ['Windows'], 5, 5, true, '修补脚本扫描与日志上报接口，或借硬件断点+向量异常处理静默致盲不改代码页。', '使脚本扫描恒返回安全结果，或阻断当前进程向安全系统上报用户态遥测。', '监测扫描/日志模块内存属性变更及非调试器进程修改线程调试寄存器。', '内存保护审计 / 线程上下文监控')
+              d4('D029', 'AMSI / ETW 内存 Patch 与 HWBP + VEH 无补丁绕过', 'T1562', ['Windows'], 5, 5, true, '修补脚本扫描与日志上报接口，或借硬件断点+向量异常处理静默致盲不改代码页。', '使脚本扫描恒返回安全结果，或阻断当前进程向安全系统上报用户态遥测。', '监测扫描/日志模块内存属性变更及非调试器进程修改线程调试寄存器。', '内存保护审计 / 线程上下文监控'),
+              d4('D088', 'Windows 纵深安全控制绕过 (AppLocker / WDAC / ASR / PowerShell v2 降级绕过 CLM)', 'T1562.001', ['Windows'], 4, 4, true, '绕过操作系统纵深防护栈（应用白名单、内核代码完整性、攻击面减少规则与受限语言模式）为载荷执行铺路。', '① 寻找 AppLocker 规则疏漏的可写白名单路径（如 Windows\\Tasks 等）或借签名 LOLBins 绕过用户态白名单，乃至利用脆弱组件/策略缺口绕过 WDAC 与 ASR 规则；② 显式调用 powershell.exe -Version 2 降级至 .NET 2.0 引擎，一举绕过 CLM 受限语言模式、AMSI 扫描与 4104 脚本块日志。', '在终端基线中直接卸载旧版 PowerShell v2 引擎特性，实时告警进程启动携带 -Version 2/-v 2 参数或加载 .NET v2.0.50727 运行时；审计 AppLocker 可写白名单目录执行行为、AppIDSvc 异常停用以及 ASR/WDAC 策略降级变更。', 'PSv2 引擎卸载与参数拦截 / AppLocker-WDAC-ASR 策略审计')
             ]
           },
           {
@@ -983,8 +993,9 @@
               d4('D030', 'Process Hollowing / Ghosting / Herpaderping 映像伪装', 'T1055', ['Windows'], 5, 5, true, '利用删除挂起或文件覆写制造进程内存映像与磁盘文件完全不一致。', '在创建映像前后篡改底层文件，使静态查杀与事后文件取证失效。', '在内核进程创建与映像加载回调中校验底层文件删除状态与校验和一致性。', '内核进程回调 / 文件微过滤'),
               d4('D031', 'PoolParty 线程池对象注入、Module Stomping 与 Early Bird APC', 'T1055', ['Windows'], 5, 5, true, '操纵目标原生线程池任务队列或覆写合法模块代码段，规避远程线程与匿名页扫描。', '借用目标进程自有线程池执行恶意工作项，或借合法动态库背书掩盖载荷。', '监控跨进程线程池句柄复用、异步队列投递及内存模块代码段与磁盘差异。', '内核对象句柄审计 / 模块完整性比对'),
               d4('D032', 'Sleep Obfuscation 休眠加密、Call Stack Spoofing 与 DLL 侧载', 'T1027', ['Windows'], 5, 5, true, '休眠期自动加密自身并撤销执行权限、伪造调用栈帧，或借合法签名程序侧载。', '大幅降低定期内存扫描命中率并绕过基于静态目录与栈回溯的基础规则。', '在唤醒发起敏感调用瞬间触发内存扫描，阻断签名程序在可写目录加载未签名库。', '行为触发式内存扫描 / 模块签名校验'),
-              d4('D063', '无敏感 API 内存隐身 (Mockingjay RWX 节 / Dirty Vanity Fork / Page Guard)', 'T1055', ['Windows'], 5, 5, true, '全程绕开 VirtualAlloc/VirtualProtect/CreateRemoteThread 等经典注入 API 链，躲避内存分配监控。', '① Mockingjay：加载合法签名但自带 RWX 节区的老旧第三方 DLL 直接写入执行；② Section 映射 / Dirty Vanity：借 NtCreateSection+NtMapViewOfSection 或 RtlCreateProcessReflection 克隆进程执行；③ Page Guard：利用 PAGE_GUARD 异常按需仅解密当前执行页，执行完立即重加密。', '排查并收敛业务软件中自带 RWX 节的脆弱签名 DLL；内核层审计跨进程 NtMapViewOfSection 与进程克隆 (Fork)；结合 ETW-TI 与异常高频 PAGE_GUARD 异常分发检测。', '模块节区属性审计 / 跨进程 Section 与 Fork 监控 / ETW-TI'),
-              d4('D064', '规则引擎欺骗：挂起态 PEB 参数欺骗、Electron ASAR 寄生与跨重启低频拆链', 'T1036', ['Windows', 'Linux'], 5, 5, true, '利用日志采集时机差、大厂白宿主寄生及超长低频时间窗口绕过 EDR 关联规则引擎。', '① 挂起态创建进程传入无害命令行，待 CreateProcess 回调采样后再改写 PEB 真实参数恢复运行；② 劫持 Teams/VS Code 等 Electron 应用 ASAR 包或 .NET 插件在白进程内寄生；③ 将侦察/提权/横向拆成数小时甚至跨重启执行以逃脱关联时间窗。', '在进程恢复执行或脚本入口二次校验命令行并交叉印证 ETW；严禁给大厂签名办公进程开“无限制行为白名单”；监测 Electron 资源包 (.asar) 完整性；关联引擎演进为跨重启持久化因果图 (Provenance Graph)。', '二次参数校验 / ASAR 完整性监控 / 跨重启因果图引擎')
+              d4('D063', '无敏感 API 内存隐身：Mockingjay (RWX 合法 DLL)、Dirty Vanity (Fork) 与 Page Guard', 'T1055', ['Windows'], 5, 5, true, '绕开经典的 VirtualAllocEx / WriteProcessMemory / CreateRemoteThread 注入监控链。', '① Mockingjay 直接加载老旧合法签名 DLL 自带的 RWX 节区写入载荷执行；② Dirty Vanity 借 RtlCreateProcessReflection 克隆子进程或用 Section 映射替代写内存；③ Page Guard 按需逐页解密执行以对抗内存扫描。', '盘点清理终端自带 RWX 节区的老旧第三方 DLL；内核监控跨进程 NtMapViewOfSection、进程 Fork 克隆及异常高频 STATUS_GUARD_PAGE_VIOLATION 异常。', '模块节区属性审计 / 进程克隆与异常分发监控'),
+              d4('D064', '规则引擎欺骗：挂起态 PEB 参数欺骗、Electron ASAR 寄生与跨重启低频拆链', 'T1036', ['Windows', 'Linux'], 5, 5, true, '利用日志采集时机差、大厂白宿主寄生及超长低频时间窗口绕过 EDR 关联规则引擎。', '① 挂起态创建进程传入无害命令行，待 CreateProcess 回调采样后再改写 PEB 真实参数恢复运行；② 劫持 Teams/VS Code 等 Electron 应用 ASAR 包或 .NET 插件在白进程内寄生；③ 将侦察/提权/横向拆成数小时甚至跨重启执行以逃脱关联时间窗。', '在进程恢复执行或脚本入口二次校验命令行并交叉印证 ETW；严禁给大厂签名办公进程开“无限制行为白名单”；监测 Electron 资源包 (.asar) 完整性；关联引擎演进为跨重启持久化因果图 (Provenance Graph)。', '二次参数校验 / ASAR 完整性监控 / 跨重启因果图引擎'),
+              d4('D074', 'Linux 进程注入与伪装 (ptrace 注入 / 进程名伪造 / 挂载点隐藏)', 'T1055', ['Linux'], 5, 4, true, '通过调试附加向合法守护进程注入代码，或篡改进程显示名并借助绑定挂载隐藏恶意进程目录。', '利用跨进程调试接口改写目标执行流，或利用文件系统挂载覆盖屏蔽用户态进程巡检视图。', '通过内核安全模块限制非调试器进程跨进程附加与写内存，对比内核进程表与挂载视图差异识别隐藏进程。', 'eBPF ptrace 监控 / 内核进程视图一致性校验')
             ]
           },
           {
@@ -992,24 +1003,28 @@
             details: [
               d4('D033', 'BYOVD 禁用 EDR 内核回调与强杀受保护进程', 'T1562', ['Windows'], 5, 5, false, '加载脆弱合法签名驱动清空内核监控回调表或强行终止安全代理。', '利用第三方驱动任意内核读写能力致盲安全产品并关闭句柄保护。', '内核驱动加载回调强制拦截脆弱驱动黑名单，周期自检内核回调表。', '驱动加载回调 / 云端心跳失联'),
               d4('D034', 'WNF 回调滥用、WerFaultSecure PPL 突破与 EDR 进程挂起', 'T1562', ['Windows'], 5, 5, true, '滥用系统通知回调或受保护错误报告组件挂起安全代理或转储受保护进程。', '借由高保护级别签名组件绕过进程保护边界，冻结安全代理执行流。', '严格校验受保护错误报告工具的父进程谱系与参数，保护代理不被挂起。', '进程血缘树 / 句柄防篡改'),
-              d4('D065', '文件过滤层盲区：Minifilter 实例分离/压制与 Linux io_uring 异步无 Syscall I/O', 'T1562.001', ['Windows', 'Linux'], 5, 5, true, '不杀 EDR 进程却令其文件微过滤失明，或在 Linux 下借异步环形队列绕过传统系统调用追踪。', 'Windows 侧通过高权限或脆弱驱动调用 FltUnregisterFilter / fltmc detach 卸载卷上的 Minifilter 实例，或借 NTFS 重解析点/8.3 短名混淆路径；Linux 侧使用 io_uring 通过共享环形缓冲区提交异步 I/O，完全绕开基于 openat/read/write syscall 的监控探针。', '拒绝非授权 FilterUnloadCallback 并周期自检各卷 Minifilter 实例挂载状态；Linux EDR 监控必须下沉至 LSM (Linux Security Modules) / VFS 内核钩子层而非仅盯 syscall 入口。', 'Minifilter 挂载自检 / Linux LSM & VFS 钩子'),
-              d4('D066', '合法机制致盲与饿死：安全模式重启 (SafeBoot)、Job Object 限流与超大文件超时绕过', 'T1562.009', ['Windows', 'Linux'], 5, 5, true, '不触发常规杀进程反篡改，通过引导项重启、资源饥饿或扫描器超时熔断使防护失效。', '① 修改 bcdedit /set safeboot network 重启进入不加载 EDR 的带网安全模式；② 将 EDR 塞入受限 Job Object 限 CPU/内存或降为 IDLE 优先级，或瘫痪其依赖服务 (BFE/CryptSvc)；③ 给扫描引擎投喂补零到 500MB 的超大 PE 或高膨胀压缩包触发超时放行。', '将核心驱动注册为 ELAM 并写入 SafeBoot\\Network 启动项，强拦截非授权修改 bcdedit；内核句柄回调禁止外部修改 EDR 进程优先级/Job Object；扫描引擎遇超大/超时样本禁止直接放行，转为行为重点监控态。', 'ELAM + SafeBoot 注册 / 引导配置拦截 / 句柄防降权')
+              d4('D065', '文件过滤层盲区：Minifilter 实例分离 (fltmc detach) 与 Linux io_uring 无 Syscall I/O', 'T1562', ['Windows', 'Linux'], 5, 5, true, '在不杀死 EDR 进程的前提下令磁盘文件监控失明，或通过异步共享环队列绕过传统系统调用追踪。', '① Windows 侧卸载目标卷的 Minifilter Instance，使 EDR 存活心跳正常却对加密/落盘失明；② Linux 侧借助 io_uring 异步环形队列提交文件与网络 I/O，绕过仅挂钩传统 syscall 入口的监控。', '拒绝非授权的 FilterUnloadCallback 并周期自检各卷 Minifilter 实例挂载；Linux 监控必须下沉至 eBPF LSM / VFS / Socket 内核钩子层。', 'Minifilter 挂载自检 / Linux eBPF LSM 下沉'),
+              d4('D066', '合法机制致盲与饿死：安全模式重启 (SafeBoot)、Job Object 限流与超大文件超时绕过', 'T1562.009', ['Windows', 'Linux'], 5, 5, true, '不触发常规杀进程反篡改，通过引导项重启、资源饥饿或扫描器超时熔断使防护失效。', '① 修改 bcdedit /set safeboot network 重启进入不加载 EDR 的带网安全模式；② 将 EDR 塞入受限 Job Object 限 CPU/内存或降为 IDLE 优先级，或瘫痪其依赖服务 (BFE/CryptSvc)；③ 给扫描引擎投喂补零到 500MB 的超大 PE 或高膨胀压缩包触发超时放行。', '将核心驱动注册为 ELAM 并写入 SafeBoot\\Network 启动项，强拦截非授权修改 bcdedit；内核句柄回调禁止外部修改 EDR 进程优先级/Job Object；扫描引擎遇超大/超时样本禁止直接放行，转为行为重点监控态。', 'ELAM + SafeBoot 注册 / 引导配置拦截 / 句柄防降权'),
+              d4('D075', 'Linux 审计与遥测致盲 (Auditd 清空 / 防火墙与 tc 限速静音 / 历史抹除)', 'T1562', ['Linux'], 4, 5, true, '停用或清空内核审计规则、擦除操作记录，或借助流量控制与防火墙规则阻断 Linux EDR 上报。', '在不直接触发进程崩溃的前提下清除审计策略、丢弃日志流或限制代理进程出网带宽实现静默致盲。', '对审计配置启用不可变锁定，监控非授权修改网络过滤与流量控制规则，配合云端心跳失联与代理自愈巡检。', 'Auditd 不可变锁定 / eBPF 规则篡改监控 / 心跳巡检'),
+              d4('D084', 'EDR 启动期竞态窗口致盲 (Boot-Time Race Condition / "The 9-Second Window")', 'T1562.001', ['Windows', 'Linux'], 5, 5, true, '利用系统开机早期“内核驱动回调已注册，但用户态规则引擎尚未连接初始化完成”的数秒空窗期（实测约 9 秒）抢先投毒扼杀整套 EDR。', '许多 EDR 驱动在 DriverEntry 阶段虽已挂载进程/注册表/文件回调，但若 g_DetectionEngine == NULL 或规则配置未由用户态服务加载就绪时直接 Fail-Open 放行；攻击者借开机早期服务或启动项竞态，在 EDR 武装前数秒内完成注册表投毒、禁用服务或植入拦截项，彻底瘫痪后续启动。', '自研 EDR 绝对红线：核心防篡改保护（保护自身驱动、服务、注册表、安装目录与离线队列）绝不可等待用户态服务连上来才生效！必须将自保护策略硬编码或本地加密持久化在内核驱动中，从 DriverEntry 第一毫秒即进入强制阻断武装态；同步记录早期未就绪事件待服务启动后补审。', 'DriverEntry 零毫秒硬编码内核自保护 / 早期启动事件缓存补审'),
+              d4('D085', '内核传感器结构性盲区与 Fail-Open 缝隙 (PreviousMode=KernelMode / 事件池耗尽 / 桌面对象与 TxF 盲区)', 'T1562', ['Windows'], 5, 5, true, '瞄准商用与自研 EDR 内核驱动逆向暴露的共性架构缝隙（如仅审用户态请求、事件池耗尽静默放行及忽略桌面句柄/TxF 事务）实施绕过。', '① 驱动若在回调中门控 ExGetPreviousMode() == UserMode，攻击者经脆弱驱动在内核态调用 Zw* 可直接穿过检测；② 当事件缓冲池耗尽、无法解析映像路径/哈希或命中 PID 4 短路时，驱动往往 Fail-Open 放行；③ 传统回调常遗漏 ExDesktopObjectType 桌面对象句柄操作、创建者上下文线程校验 (PsCreateThreadNotifyNonSystem) 与 IoGetTransactionParameterBlock(FileObject) TxF 事务检测（参考微软 WESP 架构经验）。', '① 关键防护规则审慎处理 KernelMode 来源与句柄访问；② 缓冲池耗尽或元数据解析失败时不可静默丢弃，必须触发高优先级“传感器降级/异常施压”自举告警；③ 参考 WESP 完善传感器覆盖面：ObRegisterCallbacks 增补 ExDesktopObjectType 桌面句柄监控、使用 PsCreateThreadNotifyNonSystem 比对“创建者进程 ≠ 目标进程”并校验 StartAddress 落于 MEM_PRIVATE、在进程创建时检查 IoGetTransactionParameterBlock 精准捕获 TxF Doppelgänging。', '内核自举降级告警 / WESP 级全表面监控 (Desktop/ThreadStart/TxF)')
             ]
           },
           {
-            id: 'L3-20', name: 'EDR 网络静音与遥测队列破坏 (Silencing / Queue Flush)',
+            id: 'L3-20', name: 'EDR 网络静音、遥测队列破坏与管道索引绕过 (Silencing / Queue / Pipeline)',
             details: [
               d4('D059', 'WFP 过滤规则 / WinDivert 阻断 EDR 出站通信 (静音 EDR)', 'T1562.004', ['Windows'], 5, 5, true, '在不触碰安全进程本身的前提下，通过 WFP 过滤层或 WinDivert 驱动丢弃 EDR 出站流量。', '调用 Windows Filtering Platform (FwpmFilterAdd0) 或合法签名驱动 WinDivert，针对主流 EDR 进程路径添加最高优先级 IPv4/IPv6 出站阻断规则，彻底切断云端告警上报与远程响应。', '审计 WFP 规则变更事件 (Event ID 5447/5152/5157)、监控非安全进程调用 fwpuclnt.dll 添加针对 EDR 路径的 FWP_ACTION_BLOCK 规则，并在驱动加载回调拦截非授权 WinDivert 驱动。', 'WFP 策略审计 / 驱动加载回调 / 云端心跳失联'),
               d4('D060', 'Policy-based QoS 极低带宽限速静音 EDR (限制网速致盲 / EDRChoker)', 'T1562.004', ['Windows', 'Linux'], 5, 5, true, '滥用系统原生 QoS 策略将 EDR 进程出站网速限制至 8~10 bps，令 TLS 握手与遥测上报持续超时瘫痪。', '通过 PowerShell (New-NetQosPolicy)、WMI (NetQosCim/qoswmi.dll) 或注册表写入针对 EDR 进程路径的极低限速策略（ThrottleRateActionBitsPerSecond），无需丢包或加载驱动即可憋死遥测通道；使用 -PolicyStore ActiveStore 时纯内存生效不落盘注册表，Linux 侧同理可借 tc 限速。', '监控 PowerShell 4104 中的 New-NetQosPolicy/ThrottleRateActionBitsPerSecond、WMI 5857 中 WmiPrvSE.exe 加载 qoswmi.dll、注册表 HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS 写入极低速率值（≤1 Mbps 且匹配安全进程），并配合独立带外日志转发克服“自抑制盲区”。', 'WMI 5857 (qoswmi.dll) / PS 4104 / QoS 注册表 / 带外日志转发 (WEF)'),
-              d4('D061', 'DNS/路由/代理劫持断 EDR 网 (NRPT / Hosts / 黑洞路由 / WinHTTP)', 'T1562.006', ['Windows', 'Linux'], 5, 5, true, '不触发防火墙与 WFP 丢包审计，通过劫持域名解析、路由表或系统代理将 EDR 上报流量导入黑洞。', '利用 Windows 名称解析策略表 (NRPT) 为 EDR 云端域名指定无效 DNS 服务器、篡改 hosts/hosts.ics 指向 127.0.0.1、添加静态黑洞路由 (route add <Cloud_IP> 127.0.0.1) 或通过 netsh winhttp set proxy 劫持系统代理，使 Agent 看似存活却彻底失联。', '监控注册表 HKLM\\SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters\\DnsPolicyConfig (NRPT)、hosts 文件修改、异常指向环回/无效网关的静态路由及 WinHTTP 代理配置篡改；EDR 自身应内置硬编码/备用解析与配置自检恢复。', 'NRPT 注册表回调 / Hosts 微过滤 / 路由与代理配置审计'),
-              d4('D062', '断网后清空/刷爆 EDR 离线日志推送队列 (FIFO 驱逐 / ETW 队列瘫痪)', 'T1562.006', ['Windows', 'Linux'], 5, 5, true, '针对断网恢复后的“日志补传”机制，在断网窗口期通过遥测洪水挤爆 FIFO 队列或直接瘫痪/清理本地待推送队列。', '① 遥测洪水 FIFO 驱逐：在断网期间高频制造海量无害事件（短命进程/文件读/注册表查询），触发内核 Ring Buffer 溢出 (EventsLost 飙升) 及固定容量离线缓存队列滚动覆盖，把关键恶意事件挤出推送队列；② 队列源头/落地破坏：通过 ControlTrace/EnableTraceEx2 停用非 PPL ETW 会话、挂起消费线程或清理/截断未受自保护的本地离线 spool/SQLite 缓存文件。', '监控 ETW 实时丢包计数器 (EventsLost) 异常暴涨与单进程事件速率洪峰、审计 ControlTrace/EnableTraceEx2 停用安全追踪会话，以及任何非 Agent 进程访问 EDR 本地缓存目录；架构上必须采用“高危告警独立优先级持久化队列 + 队列自保护 + 单源防洪聚合”。', 'ETW EventsLost 监控 / Minifilter 缓存目录自保护 / 分级优先级队列')
+              d4('D061', 'DNS(NRPT) / Hosts / 静态黑洞路由 / 代理劫持断 EDR 网', 'T1562.004', ['Windows', 'Linux'], 5, 5, true, '通过名称解析策略表 (NRPT)、Hosts 劫持、静态黑洞路由或 WinHTTP 代理劫持切断 EDR 上报链路，绕过 WFP 丢包审计。', '调用 Add-DnsClientNrptRule 将 EDR 上报域名导向无效解析地址，或叠加 /32 静态黑洞路由与 netsh winhttp set proxy 劫持出站流量，全程不产生防火墙阻断事件。', '保护 DnsPolicyConfig 与 hosts 关键条目，在 Agent 离线超过阈值时自动自检并清理针对自身域名的 NRPT/路由/代理篡改，保留独立直连降级通道与云端心跳失联告警。', 'NRPT 注册表回调 / 路由与代理自检 / 云端心跳失联'),
+              d4('D062', '断网后清空/刷爆 EDR 离线日志推送队列 (FIFO 驱逐 / ETW 队列瘫痪)', 'T1562.006', ['Windows', 'Linux'], 5, 5, true, '针对断网恢复后的“日志补传”机制，在断网窗口期通过遥测洪水挤爆 FIFO 队列或直接瘫痪/清理本地待推送队列。', '① 遥测洪水 FIFO 驱逐：在断网期间高频制造海量无害事件（短命进程/文件读/注册表查询），触发内核 Ring Buffer 溢出 (EventsLost 飙升) 及固定容量离线缓存队列滚动覆盖，把关键恶意事件挤出推送队列；② 队列源头/落地破坏：通过 ControlTrace/EnableTraceEx2 停用非 PPL ETW 会话、挂起消费线程或清理/截断未受自保护的本地离线 spool/SQLite 缓存文件。', '监控 ETW 实时丢包计数器 (EventsLost) 异常暴涨与单进程事件速率洪峰、审计 ControlTrace/EnableTraceEx2 停用安全追踪会话，以及任何非 Agent 进程访问 EDR 本地缓存目录；架构上必须采用“高危告警独立优先级持久化队列 + 队列自保护 + 单源防洪聚合”。', 'ETW EventsLost 监控 / Minifilter 缓存目录自保护 / 分级优先级队列'),
+              d4('D080', '命令行填充与 SIEM/ES 索引上限绕过 (ignore_above: 1024 / 采集截断盲区)', 'T1027.010', ['Windows', 'Linux'], 5, 5, true, '利用 SIEM/ES 索引模板的 ignore_above 阈值或终端采集器长度上限，在命令前垫长无意义内容使检测规则完全失明。', '针对 ES 中 process.command_line 等 keyword 字段默认的 ignore_above: 1024 限制（以及部分采集器/Sysmon/Auditd 固定长度截断），在真实恶意命令前填充超长无害垫片（如空字符串语句、连续空格、注释或转义符）将总长度撑过阈值；原文虽保留在 _source 文档中，但直接跳过倒排索引，导致所有依赖索引匹配的 EQL/KQL 规则静默漏报。', '① 实时检测左移至 EDR 端侧内存或入库前流式引擎，直接对原始 JSON 字符串匹配以彻底绕开索引阈值；② 管道预处理增加 command_line_length、max_repeat_char 与 entropy 数值元数据专抓超长垫片；③ ES 索引模板将命令行字段改用 wildcard 类型或合理调大 ignore_above；④ 端侧截断采用“首尾双保留 + is_truncated 标记”，并联动 PowerShell ScriptBlock (4104) 与 AMSI 交叉印证。', '流式实时规则引擎 / 命令行长度与熵值元数据 / ES wildcard 索引 / PS 4104 & AMSI')
             ]
           },
           {
             id: 'L3-21', name: '跨界视野外执行与反向打击 EDR Agent 自身',
             details: [
-              d4('D067', 'BYOVM 便携微型虚拟机与 WSL2 跨界挂载宿主机磁盘作案', 'T1564.006', ['Windows', 'Linux'], 5, 5, true, '在宿主机静默释放微型虚拟机 (QEMU/VirtualBox) 或利用 WSL2 挂载 C:\\ 盘，在虚拟机内部实施勒索或扫描。', '攻击载荷完全运行在虚拟机内部的 Linux 环境中，通过虚拟化共享目录直接加密或窃取宿主机文件；宿主机 EDR 仅能看到合法虚拟化进程 (vmmem/VirtualBoxVM.exe) 在正常读写文件，完全看不到内部进程树与内存。', '监控非研发终端异常释放便携虚拟化引擎、加载虚拟化驱动或静默拉起 WSL 镜像；切忌给虚拟化进程开无条件免检白名单，其高频加密宿主机用户文档或触碰防勒索诱饵同样必须毫秒级阻断。', '虚拟化驱动/镜像审计 / 宿主机诱饵防勒索覆盖虚拟化进程'),
-              d4('D068', '反向打击 EDR 自身：TOCTOU 符号链接竞态提权/删文件 & 解析器/正则 ReDoS 瘫痪', 'T1068', ['Windows', 'Linux'], 5, 5, true, '利用 EDR 自身高权限文件隔离竞态漏洞借刀杀人，或投喂畸形样本/恶意长命令行打挂规则引擎。', '① TOCTOU 竞态：低权限用户放 EICAR 等必查杀样本，利用 NTFS Junction + OpLock 卡住 EDR 以 SYSTEM 权限删除/隔离的瞬间，将目录重定向至系统文件实现任意文件删除或提权；② 解析器/ReDoS：投喂畸形 PE 头、嵌套压缩包或触发正则指数回溯的超长命令行令采集服务崩溃或卡死。', 'EDR 执行隔离/删除用户可写目录文件时，绝不直接以 SYSTEM 按路径操作！必须校验沿线重解析点 (FILE_OPEN_REPARSE_POINT) 并在模拟原低权用户令牌 (Impersonation) 上下文打开句柄；使用线性时间正则引擎 (RE2 思路) 杜绝 ReDoS，并将文件解析模块隔离至低权沙箱。', 'Impersonation 安全隔离 / 重解析点校验 / 线性正则 + 解析沙箱')
+              d4('D067', '站在 EDR 视野之外：BYOVM 便携微型虚拟机与 WSL2 跨界挂载宿主机磁盘加密', 'T1564.006', ['Windows', 'Linux'], 5, 5, true, '静默释放轻量虚拟机或滥用 WSL2 挂载宿主机磁盘，在虚拟机内部执行勒索与扫描，彻底躲避宿主机进程监控。', '宿主机 EDR 仅能看到合法虚拟化进程 (vmmem / VirtualBoxVM.exe / qemu) 读写文件，完全看不到内部的恶意进程、命令行与内存载荷。', '监控非研发终端异常释放便携虚拟化引擎与加载虚拟化驱动；严禁给虚拟化进程开无条件免检白名单，让防勒索诱饵与高频加密拦截覆盖跨界 I/O。', '虚拟化驱动与进程审计 / 跨界防勒索诱饵'),
+              d4('D068', '反向打击 EDR 自身：TOCTOU 符号链接竞态借权删文件/提权与解析器/ReDoS 瘫痪', 'T1068', ['Windows', 'Linux'], 5, 5, true, '利用 EDR 以 SYSTEM 权限隔离/删除文件时的检查与使用时间差借刀杀人，或投喂畸形样本与超长命令行打挂解析/规则引擎。', '① 在低权目录放必报样本并下 OpLock + NTFS Junction，在 EDR 清理瞬间重定向至系统文件；② 构造畸形 PE 头或回溯型正则触发 ReDoS 卡死采集服务。', '隔离/删除用户可写目录文件时严禁直接以 SYSTEM 按路径操作，务必模拟原低权令牌 (Impersonation) 并加 FILE_OPEN_REPARSE_POINT 校验；规则引擎使用线性时间正则 (RE2) 并将解析器隔离于低权沙箱。', 'Impersonation 安全隔离 / 线性正则与解析沙箱')
             ]
           }
         ]
@@ -1037,7 +1052,9 @@
               d4('D044', 'Kerberoasting / AS-REP Roasting / DCSync / 委派与伪造票据', 'T1558', ['AD'], 5, 4, false, '请求弱加密服务票据破解、模拟域控同步全量凭据或伪造金银/钻石票据。', '绕过终端内存保护直接在活动目录认证协议层实现全域权限接管。', '监测短时高频弱加密票据请求、非域控发起目录复制及票据生命周期异常。', 'AD 认证日志 / 目录复制实时监控'),
               d4('D045', '强制认证中继 (PetitPotam / PrinterBug / Coercer + NTLM Relay)', 'T1187', ['AD', 'Windows'], 4, 4, true, '诱导域控或高权服务器向可控节点发起认证，并中继至目标服务接管权限。', '结合认证中继与证书服务或目录修改实现无口令横向提权。', '监控异常远程接口调用链，并在关键内网服务强制启用签名与扩展保护。', 'SMB/LDAP/ADCS 签名与 EPA 审计'),
               d4('D046', 'Linux /etc/shadow、进程内存凭据与 Kerberos Keytab 窃取', 'T1003.008', ['Linux'], 4, 3, false, '读取 Linux 影子密码文件、环境变量、SSH 代理或域认证密钥表文件。', '以高权限提取主机及横向认证所需凭据并外传破解。', '审计非常规进程读取影子文件、密钥表及跨进程读取 /proc/pid/mem。', 'Linux Auditd / eBPF 文件与内存监控'),
-              d4('D069', '免碰 LSASS 凭据窃取：恶意 Credential Provider、高仿 CredUI 钓鱼弹窗与 Shadow Credentials', 'T1556.006', ['Windows', 'AD'], 5, 5, true, '当 LSASS 被 PPL 与内核回调严密保护后，彻底绕开 LSASS 转从登录界面、认证弹窗或域目录公钥属性窃取凭据。', '① 注册自定义 Credential Provider DLL，在用户锁屏解锁/登录时直接收到系统明文密码；② 后台进程调用 CredUIPromptForWindowsCredentials 伪造高仿 Windows Security 弹窗诱骗用户输入密码；③ 域内写入 msDS-KeyCredentialLink (Shadow Credentials) 通过 PKINIT 直接换取 TGT。', '监控 HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\Credential Providers 写入未签名 DLL；监控陌生无签名进程调用 CredUI 弹窗 API；在 AD 层实时审计 msDS-KeyCredentialLink 属性变更。', 'Credential Provider 注册表回调 / CredUI API 审计 / AD 5136')
+              d4('D069', '免碰 LSASS 凭据窃取：恶意 Credential Provider、高仿 CredUI 钓鱼弹窗与 Shadow Credentials', 'T1556.006', ['Windows', 'AD'], 5, 5, true, '当 LSASS 被 PPL 与内核回调严密保护后，彻底绕开 LSASS 转从登录界面、认证弹窗或域目录公钥属性窃取凭据。', '① 注册自定义 Credential Provider DLL，在用户锁屏解锁/登录时直接收到系统明文密码；② 后台进程调用 CredUIPromptForWindowsCredentials 伪造高仿 Windows Security 弹窗诱骗用户输入密码；③ 域内写入 msDS-KeyCredentialLink (Shadow Credentials) 通过 PKINIT 直接换取 TGT。', '监控 HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\Credential Providers 写入未签名 DLL；监控陌生无签名进程调用 CredUI 弹窗 API；在 AD 层实时审计 msDS-KeyCredentialLink 属性变更。', 'Credential Provider 注册表回调 / CredUI API 审计 / AD 5136'),
+              d4('D076', 'Linux SSH 代理劫持、环境变量敏感凭证与 K8s ServiceAccount 令牌窃取', 'T1552', ['Linux', 'Cloud'], 5, 4, true, '无需破解密码，直接复用活跃 SSH 认证代理套接字，或批量收割进程环境变量与容器服务账号令牌。', '高权限进程接管运维人员转发的认证套接字实现无密横向，或读取容器默认挂载的集群认证令牌接管编排控制面。', '监控非所属用户进程连接认证代理套接字、异常遍历多进程环境变量文件及非业务进程读取集群令牌路径。', 'eBPF 套接字与文件访问审计 / 短期动态令牌'),
+              d4('D091', 'Entra Connect / ADSync 数据库与同步证书凭据提取 (免碰 LSASS 获取 DCSync 权限)', 'T1003', ['Windows', 'AD', 'Cloud'], 5, 5, true, '在混合云 AD 环境中瞄准 Microsoft Entra Connect (原 Azure AD Connect) 同步服务器，免碰 LSASS 直接解密拥有本地域 DCSync 权限的 MSOL_ 账号明文或云同步证书。', 'Entra Connect 本地数据库 (ADSync LocalDB/SQL) 加密保存了连接器凭据与同步密钥。具备本地管理员权限的进程可模拟 NT SERVICE\\ADSync 或借助机器 DPAPI 密钥调用 mcrypt.dll 解密 private_configuration_xml / encrypted_configuration，直接获取具备 DCSync 权限的 MSOL_* 账号口令或云端同步证书私钥，实现“一机穿双端（本地 AD + 云端 Entra ID）”。', '① 监控非 miiserver.exe 进程连接 LocalDB 命名管道 (\\\\.\\pipe\\LOCALDB#*\\tsql\\query) 查询 mms_management_agent / mms_server_configuration 表，或异常加载 mcrypt.dll / Microsoft.DirectoryServices.MetadirectoryServices.Cryptography.dll；② 审计非 ADSync 服务进程在同步服务器上模拟 ADSync 服务令牌、读取其 DPAPI 密钥或导出同步证书私钥；③ 强兜底关联：将 Entra Connect 划入 Tier-0 隔离，限定 MSOL_* 账号仅允许从同步服务器固定 IP 发起目录复制，任何其他源 IP 使用 MSOL_* 触发 DCSync (Event 4662) 均直接判定为高危失陷。', 'LocalDB 管道审计 / mcrypt.dll 加载监控 / DPAPI 与令牌审计 / MSOL_* 源 IP 白名单')
             ]
           }
         ]
@@ -1051,6 +1068,14 @@
               d4('D047', 'LDAP / ADSI 全量域关系测绘 (BloodHound 特征) 与共享扫描', 'T1087', ['AD', 'Windows'], 4, 3, true, '批量枚举域内用户、组、会话与 ACL 权限，绘制抵达域管的最短路径。', '单一终端短时间内向域控发起海量目录查询并密集探测内网主机共享。', '建立目录查询频率基线，对非管理终端发起全量 LDAP 枚举实时告警。', '域控 LDAP 审计 / 东西向连接基线'),
               d4('D048', '本地安全软件枚举、权限盘点与云 IMDS (169.254.169.254) 探测', 'T1518', ['Windows', 'Linux', 'Cloud'], 3, 2, true, '摸清终端部署的安全产品、提权薄弱点，或请求云元数据接口窃取角色凭据。', '集中执行信息收集脚本或从受控 Web 进程请求云实例临时密钥。', '聚合短时间多条侦察命令信号，拦截非云初始化进程访问元数据凭据接口。', '进程行为聚合 / 云元数据 IMDSv2 强制校验')
             ]
+          },
+          {
+            id: 'L3-22', name: '内网端口扫描、服务指纹识别与链路嗅探投毒',
+            details: [
+              d4('D081', '内网存活探测与端口扫描 (TCP Connect / SYN 半开放 / ICMP / ARP)', 'T1046', ['Windows', 'Linux'], 2, 2, true, '失陷主机对内网网段发起高频端口探测、ICMP/ARP 存活扫描或 Raw Socket SYN 半开放扫描，摸清内网暴露资产。', '通过落地扫描器、C2 内存扫描模块或 SOCKS 代理隧道，在短时间内向大量内网 IP 与高危端口 (22/80/135/445/1433/3306/3389/6379) 发起密集连接尝试。', '在 WFP (Windows) / eBPF Socket (Linux) 层按进程维度统计时间窗内的“独立目标 IP 扇出数”、“独立端口数”与“连接失败/RST 比例”；同步监控非授权进程创建 Raw Socket (SOCK_RAW/AF_PACKET) 或加载 Npcap/WinPcap，直接实现进程级精准归因与阻断。', 'WFP ALE/Socket 连接扇出统计 / Linux eBPF tcp_v4_connect & SOCK_RAW / Npcap 驱动加载'),
+              d4('D082', '内网服务指纹识别、综合漏扫与批量弱口令爆破 (fscan / Ladon 模式)', 'T1046', ['Windows', 'Linux', 'AD'], 2, 3, true, '一站式内网扫描器在发现端口后自动抓取服务/Web 指纹、探测高危漏洞并批量喷洒 SSH/SMB/RDP/数据库弱口令。', '单进程高并发完成端口扫描、NetBIOS/OXID 多网卡识别、服务 Banner 抓取、常见漏洞 POC 探测以及内网服务弱口令爆破，极常通过 Go 单文件二进制或 C2 内存加载执行。', '结合 YARA/静态特征识别重命名或加壳的综合扫描器；行为层关联“同一非运维进程先触发多 IP 端口扇出，紧随对 445/22/3306/1433/6379 等服务产生高频短连接与认证失败爆发”，对非授权资产直接限速或终止进程。', '进程级东西向流聚合 / 认证失败关联 / Go 二进制与内存特征扫描'),
+              d4('D083', '内网流量嗅探与链路层投毒 (LLMNR / NBT-NS / mDNS / ARP 欺骗)', 'T1557.001', ['Windows', 'Linux', 'AD'], 4, 3, true, '在受控内网主机开启混杂模式嗅探流量，或监听广播名称解析请求实施投毒窃取 Net-NTLMv2 哈希。', '监听 UDP 5355 (LLMNR)、137 (NBT-NS)、5353 (mDNS) 抢先回复伪造解析结果，或发送伪造 ARP 响应充当中间人截获内网认证凭据。', '监控非系统进程将网卡置为混杂模式 (SIO_RCVALL / PACKET_ADD_MEMBERSHIP)、绑定监听 UDP 5355/137/5353 端口以及非授权加载 Npcap/WinPcap，架构上建议在域内通过组策略直接禁用 LLMNR 与 NetBIOS。', '网卡混杂模式审计 / 异常 UDP 广播端口监听 / Raw Socket & 驱动加载')
+            ]
           }
         ]
       },
@@ -1058,12 +1083,12 @@
         id: 'TA0008', name: 'TA0008 横向移动', color: '#eab308',
         groups: [
           {
-            id: 'L3-16', name: '远程管理协议执行、凭据传递与内网穿透',
+            id: 'L3-16', name: '远程管理协议滥用、凭据传递与内网穿透代理',
             details: [
-              d4('D049', 'SMB/SCM 远程服务、WMI、WinRM 与 DCOM/ATSVC 远程执行', 'T1021', ['Windows', 'AD'], 3, 3, false, '利用窃取凭据通过远程服务、管理接口、组件激活或远程计划任务横向执行。', '在不落盘或极少落盘的情况下在目标内网主机批量拉起载荷。', '关联入站管理连接与目标主机创建临时服务、计划任务或派生异常脚本。', '东西向微隔离 / 远程管理行为链关联'),
-              d4('D050', 'Pass-the-Hash / Pass-the-Ticket / Pass-the-Certificate 横向认证', 'T1550', ['Windows', 'AD'], 4, 4, false, '直接使用哈希、票据或数字证书完成内网高权限认证，无需明文口令。', '利用窃取的身份材料在内网主机间无缝横向接管核心服务器。', '关联异常认证类型、同一票据跨机异常使用及证书异常高权登录事件。', '身份认证审计 / 受保护用户组'),
-              d4('D051', 'RDP 会话劫持 (tscon) 与 SSH / 云内网横向跳板', 'T1563', ['Windows', 'Linux', 'AD'], 3, 3, true, '利用高权限免密接管活跃远程桌面会话，或借私钥/跳板在 Linux 集群横向扩散。', '直接切入运维人员已解锁桌面环境复用其操作会话与凭据。', '监控系统权限调用会话切换工具、篡改免确认策略及非常规来源管理登录。', '会话审计 / 堡垒机统一收口'),
-              d4('D052', '内网多级代理与虚拟网卡隧道 (Chisel / Ligolo-ng / FRP)', 'T1090', ['Windows', 'Linux'], 4, 4, true, '在受控边界主机部署反向隧道代理，将隔离内网直接穿透至外部控制端。', '维持加密出站长连接并转发多条内网扫描与横向流量绕过边界防火墙。', '识别非授权进程同时维持外部长连接与大量内网连接，以及异常虚拟网卡创建。', '进程级网络流聚合 / 虚拟网卡审计')
+              d4('D049', 'SMB / SCM / WMI / WinRM / DCOM 远程执行与横向扩散', 'T1021', ['Windows', 'AD'], 3, 3, false, '利用窃取的高权凭据通过管理共享、远程服务、WMI、WinRM 或 DCOM 分布式组件在内网批量执行命令。', '向目标机 ADMIN$ 共享写入载荷并远程创建临时服务，或经 WinRM/WMI/DCOM 在目标主机无文件派生脚本与进程。', '监控非堡垒机来源的 445/5985/135 横向认证爆发，并在目标主机侧审计 services.exe / WmiPrvSE.exe / wsmprovhost.exe / mmc.exe 派生异常子进程。', '东西向微隔离 / 远程宿主进程父子血缘基线'),
+              d4('D050', 'Pass-the-Hash (PtH) / Pass-the-Ticket (PtT) / Pass-the-Certificate 横向认证', 'T1550', ['Windows', 'AD'], 4, 4, true, '无需明文口令，直接使用窃取的 NT Hash、Kerberos 票据或 PKINIT 证书在内网完成高权横向认证。', '将哈希或伪造/窃取票据注入当前会话内存，或凭签发的身份证书向域控换取 TGT 后横向接管关键业务服务器。', '关联高权账户异常 Type 3/9 网络登录、RC4 加密降级、同一票据跨多台终端跳跃以及终端进程异常操作票据缓存 (LsaCallAuthenticationPackage)。', '域认证异常关联 / 受保护用户组 / 证书吊销审计'),
+              d4('D051', 'RDP 远程桌面横向与 tscon 无密码活跃会话劫持', 'T1563.002', ['Windows', 'AD'], 3, 3, true, '使用窃取凭据编程式执行 RDP 命令，或借 SYSTEM 权限调用 tscon 无密码接管管理员活跃桌面会话。', '不弹窗直接经 RDP 通道下发操作，或以高权强制切换至其他管理员已登录会话并篡改 Shadow 免确认策略。', '审计非运维堡垒机来源的 3389 连接，强告警 SYSTEM 进程调用 tscon.exe 切换他人会话或修改远程桌面 Shadow 免确认注册表。', 'RDP 来源白名单 / tscon 命令行与 Shadow 策略监控'),
+              d4('D052', '内网 SOCKS5 隧道与多级虚拟网卡穿透代理 (Chisel / Ligolo-ng / FRP)', 'T1090', ['Windows', 'Linux'], 4, 4, true, '在边界受控跳板机部署加密反向隧道或 TUN 虚拟网卡，将外部控制端流量直接路由至内网隔离区。', '单一代理进程同时维持外部加密出站长连接与多条指向不同内网 IP/端口的转发连接，或加载 Wintun/TUN 虚拟网卡实现三层直通。', '在端侧网络层识别非授权进程“单外联长连接 + 多内网目标转发”的拓扑特征，严密监控非 VPN 客户端加载虚拟网卡驱动与修改系统路由表。', 'WFP/eBPF 代理扇出模型 / 虚拟网卡驱动加载审计')
             ]
           }
         ]
@@ -1763,22 +1788,229 @@
           { k: 'AD 目录属性强锚点', v: 'LDAP 修改非自身对象的 msDS-KeyCredentialLink 属性 (Event ID 5136) 并紧随发生 PKINIT 证书登录 (Event ID 4768)' },
           { k: '工具静态特征', v: 'Whisker / pyWhisker 构造 KeyCredential Binary (版本 0x00000200) + 自签名 X.509 证书并输出 Rubeus /getcredentials 参数' }
         ],
-        '在域控侧实时审计所有针对用户与高权计算机对象的 msDS-KeyCredentialLink 变更，收敛目录写权限 ACL 并清理非预期 KeyCredential 条目。', 'AD_Whisker_ShadowCredentials')
+        '在域控侧实时审计所有针对用户与高权计算机对象的 msDS-KeyCredentialLink 变更，收敛目录写权限 ACL 并清理非预期 KeyCredential 条目。', 'AD_Whisker_ShadowCredentials'),
+
+      // --- Linux 与云原生专属攻防补充工具参考 (7) ---
+      t5('T92', 'Memfd-ELF-Loader / Fileless-ELF', '初始访问与执行', 'D070', 'C/C++', 4, '借助 Linux 内存匿名文件描述符机制实现无磁盘落地的 ELF 二进制动态加载模式。',
+        '在内存中申请匿名文件描述符写入载荷映像后触发执行，避免在物理磁盘留下可执行文件痕迹。',
+        [
+          { k: '系统调用与路径特征', v: '进程连续调用 memfd_create 与执行类接口，执行路径呈现内存匿名描述符标识' },
+          { k: '运行时行为特征', v: '脚本解释器或 Web 服务进程在无对应磁盘可执行文件的情况下直接派生网络外联子进程' }
+        ],
+        '静态名称极易随机化；Linux EDR 应在 eBPF LSM 层重点拦截非白名单进程执行内存匿名文件描述符。', 'Linux_Memfd_FilelessExec'),
+      t5('T93', 'Udev-MOTD-Profile-Persist', '信息收集与持久化', 'D071', 'Rust/Other', 3, '利用 Linux 设备热插拔规则、登录提示脚本与 Shell 环境变量文件维持隐蔽驻留的典型模式。',
+        '向系统事件触发目录写入自定义触发动作，绕过仅盯定时任务与标准服务的初级基线巡检。',
+        [
+          { k: '敏感配置路径锚点', v: '非包管理器进程修改设备规则目录、登录提示脚本目录或全局 Shell 初始化配置文件' },
+          { k: '触发行为特征', v: '系统事件或正常用户登录瞬间派生异常网络连接或隐藏后台脚本进程' }
+        ],
+        '通过文件完整性监控覆盖冷门自启目录，并对所有新增执行项关联其写入源进程与签名归属。', 'Linux_Udev_MOTD_Persist'),
+      t5('T94', 'Systemd-Generator / StaticPod-Backdoor', '信息收集与持久化', 'D072', 'Rust/Other', 4, '借助 Systemd 配置生成器或容器节点静态清单机制实现高隐蔽自愈驻留的典型手法。',
+        '在系统服务重载或节点编排守护进程巡检时自动恢复恶意服务或影子容器。',
+        [
+          { k: '目录与配置锚点', v: '非常规进程写入系统服务生成器目录或容器节点静态工作负载清单目录' },
+          { k: '云原生一致性信号', v: '节点本地运行的容器实例与中心控制面调度记录或可信镜像仓库签名不匹配' }
+        ],
+        '锁定生成器与静态清单目录权限，并在运行时层实施容器镜像签名校验与未受控影子容器告警。', 'Linux_Generator_StaticPod'),
+      t5('T95', 'CDK / deepce (容器逃逸评估工具集)', '信息收集与持久化', 'D073', 'Go', 5, '常用于云原生环境容器隔离边界探测与错误配置利用评估的开源工具集。',
+        '自动化枚举容器特权能力、敏感宿主机挂载路径及编排控制面接口，评估逃逸至宿主机的可行性。',
+        [
+          { k: '容器内探测特征', v: '容器进程集中探测控制套接字路径、系统能力集边界、敏感挂载卷与云元数据接口' },
+          { k: '越界行为特征', v: '容器内进程尝试操作宿主机设备节点、修改控制组释放代理或跨越命名空间执行命令' }
+        ],
+        '禁止非必要特权容器与控制套接字挂载；在宿主机侧通过 eBPF LSM 监控跨命名空间权限跃迁与异常挂载。', 'Linux_Container_Escape_Eval'),
+      t5('T96', 'Linux-Ptrace-Injector / Mount-Hide', '反EDR/BYOVD与免杀', 'D074', 'C/C++', 4, '利用调试附加接口注入合法守护进程或借绑定挂载遮蔽进程视图的 Linux 隐身手法。',
+        '在目标进程地址空间植入载荷并篡改进程显示名，或用空目录覆盖挂载隐藏进程元信息。',
+        [
+          { k: '内核追踪锚点', v: '非调试工具调用 ptrace 附加核心守护进程，或对进程信息目录发起异常覆盖挂载' },
+          { k: '进程一致性异常', v: '进程对外展示命令行与真实可执行映像路径不符，或内核调度视图与用户态遍历结果不一致' }
+        ],
+        '在内核参数中收紧跨进程调试附加范围，并通过内核态视角定期校验进程真实映像与挂载表异常。', 'Linux_Ptrace_MountHide'),
+      t5('T97', 'Auditd-Blinder / TC-Netfilter-Silencer', '反EDR/BYOVD与免杀', 'D075', 'C/C++', 5, '面向 Linux 终端审计与安全上报信道的致盲模式，涵盖清空审计规则与网络限速阻断。',
+        '移除内核审计过滤规则、干扰日志守护进程，或利用底层包过滤与流量整形掐断 EDR 回传信道。',
+        [
+          { k: '审计与网络控制锚点', v: '非常规进程尝试清空内核审计规则、停止日志守护服务或对 EDR 进程流量施加限速/丢包策略' },
+          { k: '防篡改自检信号', v: 'Linux Agent 内核事件流骤降为零或上报通道持续超时，触发云端心跳失联告警' }
+        ],
+        '开启审计配置不可变模式防止运行时篡改；在 Linux EDR 内置网络过滤规则自检与独立心跳兜底机制。', 'Linux_Auditd_NetSilencer'),
+      t5('T98', 'SSH-Agent-Hijack / K8s-Token-Harvest', 'LSASS与凭据提取', 'D076', 'Python', 4, '针对 Linux 运维会话与云原生集群的免密凭据收割模式，绕过传统口令破解。',
+        '高权限进程复用活跃认证代理套接字发起横向连接，或批量提取容器挂载的集群服务账号令牌。',
+        [
+          { k: '套接字与路径访问锚点', v: '非原会话所属进程连接认证代理套接字，或非业务进程读取集群默认服务令牌目录与多进程环境变量' },
+          { k: '横向关联特征', v: '读取敏感令牌或代理套接字后紧随向内网管理端口或集群控制面发起高频认证请求' }
+        ],
+        '禁用非必要 SSH 代理转发并收敛临时套接字权限；启用短期绑定令牌并审计非预期进程读取容器凭证路径。', 'Linux_SSHAgent_K8sToken'),
+      t5('T99', 'SSH-Config-Backdoor (AuthorizedKeysCommand / ForceCommand)', '信息收集与持久化', 'D077', 'Rust/Other', 4, '寄生于 OpenSSH 服务端合法配置项的无常驻进程持久化模式，规避二进制哈希与定时任务巡检。',
+        '修改 sshd_config 注册自定义密钥查询或强制命令钩子，借助每次 SSH 连接尝试由高权 sshd 瞬时拉起后门载荷。',
+        [
+          { k: '配置项强锚点', v: '/etc/ssh/sshd_config 或 sshd_config.d/*.conf 新增非常规 AuthorizedKeysCommand / ForceCommand / Match 指令' },
+          { k: '父子血缘特征', v: 'sshd 进程在认证阶段派生位于 /tmp、/dev/shm 或非标准路径的脚本并伴随异常外联' }
+        ],
+        '对 OpenSSH 配置目录启用 FIM 写监控并限制非配置管理工具修改，同时建立 sshd 认证阶段子进程白名单基线。', 'Linux_SSH_Config_Parasite'),
+      t5('T100', 'NSS-Hijack / libnss-Backdoor', '信息收集与持久化', 'D078', 'C/C++', 5, '替代 /etc/ld.so.preload 的高隐蔽 Linux 共享库劫持模式，借助名称服务切换机制自动注入系统进程。',
+        '在 /etc/nsswitch.conf 中注册自定义模块名并落地对应 libnss_*.so，触发解析用户/主机名时由 glibc 自动 dlopen 加载。',
+        [
+          { k: '配置与库文件锚点', v: '非系统运维操作修改 /etc/nsswitch.conf 的 passwd/hosts 行，并在 /lib* 新增无 RPM/DEB 归属的 libnss_*.so' },
+          { k: '导出符号与加载特征', v: '共享库导出 _nss_*_getpwnam_r / _nss_*_gethostbyname_r 符号且在普通命令执行时被高频映射' }
+        ],
+        '将 /etc/nsswitch.conf 纳入高危 FIM 监控，并通过 eBPF 监控系统进程加载无官方包归属或位于非常规路径的共享库。', 'Linux_NSS_Lib_Hijack'),
+      t5('T101', 'Binfmt-Misc-Persist / Initramfs-Implant', '信息收集与持久化', 'D079', 'C/C++', 5, '利用内核 binfmt_misc 解释器注册机制或重打包 initramfs 启动镜像的极早期/隐蔽触发驻留模式。',
+        '向内核注册自定义文件头解释器实现事件触发，或在 /boot/initrd.img 植入启动脚本于 EDR 驱动与代理初始化前抢先执行。',
+        [
+          { k: '内核接口与启动分区锚点', v: '非包管理器进程向 /proc/sys/fs/binfmt_misc/register 或 /etc/binfmt.d/ 写入规则；异常调用 update-initramfs / dracut / mkinitcpio' },
+          { k: '镜像完整性信号', v: '/boot/initrd.img-* 或 initramfs-*.img 哈希在非内核升级窗口发生变更，且内含未知脚本或二进制载荷' }
+        ],
+        '监控 binfmt_misc 注册写入与启动镜像重打包工具调用；对 /boot 启用 FIM 完整性校验并结合安全启动/IMA 阻断启动链篡改。', 'Linux_Binfmt_Initramfs_Persist'),
+      t5('T102', 'CmdLine-Padding / ES-IgnoreAbove-Evasion', '反EDR/BYOVD与免杀', 'D080', 'PowerShell', 5, '针对后端 SIEM/ES 索引上限 (ignore_above: 1024) 与采集器长度截断的命令行填充绕过模式（实测可令 Sysmon/Defend 默认 keyword 规则失明）。',
+        '在真实恶意脚本或参数前插入超过 1024 字符的无意义垫片（如空字符串语句、超长重复字符、空格或块注释），迫使 process.command_line 跳过 ES keyword 倒排索引或将载荷挤出端侧采集截断线之外。',
+        [
+          { k: '长度与重复填充元数据锚点', v: '解释器进程 (powershell/cmd/bash/wscript) 满足 command_line_length > 1024 且存在超长连续重复字符 (max_repeat > 128) 或反常低熵垫片' },
+          { k: '多源交叉印证锚点', v: '进程命令行因超长未命中 ES 索引，但 PowerShell ScriptBlock (Event 4104) 或 AMSI 运行时流中完整暴露真实恶意语句' }
+        ],
+        '不要仅靠 ES 倒排索引跑实时检测！核心规则应左移至端侧或入库前流式引擎；同步在管道新增长度/重复度/熵值元数据规则反抓垫片，并将 ES 命令行字段升级为 wildcard 类型。', 'AntiEDR_CmdLinePadding_IgnoreAbove'),
+      t5('T103', 'Nmap / Masscan / RustScan', '信息收集与持久化', 'D081', 'C/C++', 3, '经典跨平台端口扫描与服务版本指纹识别工具，支持 TCP SYN 半开放扫描、全连接扫描、UDP 探测与脚本指纹识别。',
+        'Masscan 与 Nmap SYN 扫描常借助 Raw Socket 或 Npcap 直接构造底层 TCP SYN 帧绕过常规连接栈，实现极高速内网端口探测。',
+        [
+          { k: '驱动与原始套接字锚点', v: '非网络运维进程加载 wpcap.dll / Packet.dll / npcap.sys，或调用 WSASocket(SOCK_RAW) / socket(AF_PACKET, SOCK_RAW)' },
+          { k: '扇出行为与参数特征', v: '单进程短时连接大量内网 IP/端口且失败/RST 比例极高；常见参数 -sS / -sV / -Pn / --rate / -p-' }
+        ],
+        '工具极易重命名或通过代理间接转发；EDR 应以“进程级独立目标 IP/端口扇出阈值 + Raw Socket/Npcap 监控”作为核心通杀规则，仅对授权扫描器资产加白。', 'Disc_Nmap_Masscan_PortScan'),
+      t5('T104', 'fscan / Kscan / Gogo (内网综合扫描爆破)', '信息收集与持久化', 'D082', 'Go', 4, '内网实战高频出现的 Go 单文件综合扫描器，集存活探测、端口扫描、服务/Web 指纹识别、漏洞探测与弱口令爆破于一体。',
+        '利用 Go 高并发协程单进程快速扫遍内网 C/B 段，并行执行 NetBIOS/OXID 网卡识别、SMB/SSH/数据库爆破与常见 POC 验证，并常写出 result.txt。',
+        [
+          { k: 'Go 符号与落盘强锚点', v: '重命名后仍常残留 Go 模块路径特征（如 Plugins/WebScan/Common）、典型参数 (-h 192.168.1.0/24 -np -o) 与 result.txt 写入' },
+          { k: '多协议并发扇出链', v: '陌生或临时目录进程在数秒内向大量内网主机的 445/135/22/80/3306/6379 并发建连并伴随高频认证失败' }
+        ],
+        '攻击者常做去符号、UPX 加壳或魔改二开；EDR 需联动“单进程多 IP/高危端口扇出 + 临时目录陌生 Go 二进制执行”实现行为层实时拦截。', 'Disc_Fscan_Kscan_IntranetSuite'),
+      t5('T105', 'Ladon / SharpPortScan / Beacon-Portscan (内存扫描)', '信息收集与持久化', 'D082', 'C#/.NET', 4, '面向 Windows 域与 C2 内存执行的无文件/托管内网扫描模块（含 Cobalt Strike / Sliver 内置端口扫描与 BOF 插件）。',
+        '无需落盘独立扫描器，直接在受控宿主进程（如 rundll32 / dllhost / 办公进程）内存中并发发起 TCP/ICMP/SMB/OXID 扫描与服务识别。',
+        [
+          { k: '异常宿主扇出锚点', v: '正常不具备扫描功能的系统进程（rundll32/dllhost/svchost）或匿名内存线程突然向数十个内网 IP 发起多端口探测' },
+          { k: '内存与 API 特征', v: '宿主进程异常加载 CLR 程序集，或高频调用 IcmpSendEcho / connect / WSAAsyncSelect 探测内网存活' }
+        ],
+        '内存扫描完全绕过静态查杀！EDR 必须在 WFP 层将网络连接与发起进程身份、调用栈（是否源自匿名内存）强绑定，发现异常宿主扇出立即阻断并转储内存。', 'Disc_InMemory_PortScan_Ladon'),
+      t5('T106', 'Responder / Inveigh / Bettercap (内网投毒与嗅探)', '信息收集与持久化', 'D083', 'Python', 4, '经典内网广播名称解析投毒与链路层嗅探工具，用于截获 Net-NTLMv2 哈希或配合中继接管内网主机。',
+        '在受控终端监听 LLMNR (UDP 5355)、NBT-NS (UDP 137) 与 mDNS (UDP 5353) 并抢先响应伪造地址，或借 ARP 欺骗/混杂模式嗅探流量。',
+        [
+          { k: '异常端口绑定与混杂模式', v: '非系统服务进程绑定 UDP 5355 / 137 / 5353 或调用 WSAIoctl(SIO_RCVALL) 开启网卡混杂模式' },
+          { k: '行为与网络特征', v: '单台非网关终端高频发送异常 ARP 响应，或在未授权终端运行伪造 SMB/HTTP 认证捕手服务' }
+        ],
+        '建议在域内通过组策略直接禁用 LLMNR 与 NetBIOS；EDR 侧重点拦截非系统进程监听 5355/137/5353 端口及开启网卡混杂模式。', 'Disc_Responder_Inveigh_Poisoning'),
+
+      // --- 纵深内核盲区、启动竞态、新一代加载器与冷门持久化补充 (12) ---
+      t5('T107', 'BootRace-Blinder / Unarmed-Window-Pattern (9秒启动窗)', '反EDR/BYOVD与免杀', 'D084', 'C/C++', 5, '利用系统开机早期“EDR 驱动已注册回调但用户态规则未就绪”的数秒空窗期抢先执行投毒与禁用操作的高阶架构级对抗模式。',
+        '通过配置高优先级早期启动项或系统服务，在开机前 9 秒内 EDR 驱动仍处于未武装 (g_DetectionEngine == NULL) 状态时抢先改写安全服务/驱动注册表，导致 EDR 彻底无法拉起。',
+        [
+          { k: '启动期时序特征', v: '系统启动后 0~15 秒内出现指向安全产品服务键/驱动键或排除项的密集注册表写入，此时用户态安全服务尚未完成握手' },
+          { k: '防篡改自检信号', v: 'EDR 用户态服务启动失败、配置被篡改或内核早期日志缓冲中记录到针对自身路径的异常操作' }
+        ],
+        '核心自保护规则绝不能等用户态连接后才下发！必须在驱动 DriverEntry 第一毫秒即激活硬编码/本地持久化的内核自保护拦截表，绝不 Fail-Open。', 'AntiEDR_BootRace_9SecWindow'),
+      t5('T108', 'KernelMode-FailOpen / WESP-Sensor-Gaps (内核传感器盲区)', '反EDR/BYOVD与免杀', 'D085', 'C/C++', 5, '针对 EDR 内核驱动结构性盲区的对抗模式：利用 PreviousMode=KernelMode 门控、事件池耗尽 Fail-Open、桌面句柄与 TxF 事务绕过检测。',
+        '借脆弱驱动在内核态发起 Zw* 调用绕过 UserMode 门控，或通过高并发施压耗尽驱动事件池诱发静默放行，亦或利用隐藏桌面句柄与 TxF 事务映射绕过传统回调。',
+        [
+          { k: '内核与事务特征锚点', v: 'IoGetTransactionParameterBlock(FileObject) 非空 (TxF Doppelgänging)；跨进程异常打开 ExDesktopObjectType 桌面句柄' },
+          { k: '线程与缓冲池信号', v: 'PsCreateThreadNotifyNonSystem 捕获创建者进程 ≠ 目标进程且 StartAddress 落于 MEM_PRIVATE；驱动事件缓冲池分配失败次数突增' }
+        ],
+        '参考微软 WESP 架构完善自研 EDR 内核传感器：全覆盖 Desktop 句柄、创建者上下文线程校验与 TxF 事务标志，并对缓冲池耗尽触发高危自举告警而非静默放行。', 'AntiEDR_KernelSensor_FailOpen'),
+      t5('T109', 'VerifierDlls / PortMonitor / TimeProv / Env-AppDomain', '信息收集与持久化', 'D086', 'C/C++', 5, '绕过常规 Autoruns 巡检的冷门 Windows 持久化组合：Application Verifier DLL、打印端口监视器、时间服务提供程序与纯环境变量 AppDomain 劫持。',
+        '设置 IFEO GlobalFlag=0x100 + VerifierDlls（默认 Autoruns 不可见）、写入 Control\\Print\\Monitors 或 W32Time\\TimeProviders 以 SYSTEM 加载 DLL，或通过 APPDOMAIN_MANAGER_ASM 环境变量免落盘 .config 劫持托管程序。',
+        [
+          { k: '冷门注册表强锚点', v: 'IFEO\\*\\GlobalFlag(0x100) + VerifierDlls；Control\\Print\\Monitors\\*\\Driver；W32Time\\TimeProviders\\*\\DllName；Office\\*\\Common\\Office Test' },
+          { k: '锁屏与环境变量锚点', v: 'IFEO\\(sethc|utilman|osk).exe\\Debugger；用户/系统环境变量新增 APPDOMAIN_MANAGER_ASM / APPDOMAIN_MANAGER_TYPE' }
+        ],
+        '不要仅盯 Run/Service/Schtasks！务必在内核注册表回调中覆盖上述全部冷门持久化分支，并强制校验 spoolsv.exe / w32time 加载 DLL 的微软签名。', 'Persist_AutorunsBypass_ColdKeys'),
+      t5('T110', 'UEFI-ESP-Bootkit / Cloud-IAM-Backdoor', '信息收集与持久化', 'D087', 'C/C++', 5, '跨越 OS 边界的固件级 UEFI Bootkit/ESP 引导分区篡改与云控制面 IAM 密钥/联邦身份持久化模式。',
+        '在终端侧挂载并修改 EFI 系统分区引导文件植入先于内核加载的 Bootkit；或在云控制面静默创建高权 IAM Access Key、OAuth 应用密钥及恶意跨账号联邦信任策略。',
+        [
+          { k: '固件与引导分区锚点', v: '非系统更新进程调用 mountvol /s 或写入 \\Device\\HarddiskVolume*\\EFI\\Microsoft\\Boot\\bootmgfw.efi；Secure Boot / TPM PCR 校验异常' },
+          { k: '云控制面 IAM 锚点', v: '云审计日志出现非常规来源调用 CreateAccessKey / AddPassword(Entra ID App) / UpdateAssumeRolePolicy 添加未知外部 Principal' }
+        ],
+        '终端侧强制启用 UEFI Secure Boot 与 TPM 度量启动并监控 ESP 分区写入；云侧通过 XDR 实时监控 IAM 长期密钥新增与联邦信任策略篡改。', 'Persist_UEFI_CloudIAM'),
+      t5('T111', 'AppLocker-WDAC-Bypass / PSv2-Downgrade', '反EDR/BYOVD与免杀', 'D088', 'PowerShell', 4, '针对企业终端纵深安全控制栈（AppLocker / WDAC / ASR / CLM）的规避与 PowerShell v2 引擎降级模式。',
+        '利用 AppLocker 默认规则中系统可写目录或受信任签名二进制执行未授权载荷，或通过 powershell -Version 2 切回 .NET 2.0 引擎彻底绕过 CLM 受限语言模式与 AMSI/4104 日志。',
+        [
+          { k: '引擎降级强锚点', v: '命令行包含 -Version 2 / -v 2，或 powershell.exe 加载旧版 clr/mscorwks.dll (.NET v2.0.50727) 且缺失对应 4104 脚本块日志' },
+          { k: '策略绕过特征', v: '从 C:\\Windows\\Tasks / C:\\Windows\\Temp / C:\\Windows\\tracing 等可写系统子目录启动脚本/二进制，或 AppIDSvc 异常停止' }
+        ],
+        '在企业镜像中彻底移除 PowerShell v2.0 可选功能，并在 EDR 层强告警任何加载 .NET 2.0 的脚本宿主与系统可写目录异常执行。', 'AntiEDR_AppLocker_WDAC_PSv2'),
+      t5('T112', 'OLLVM / Encrypted-PE-Loader / VMProtect', '反EDR/BYOVD与免杀', 'D089', 'C/C++', 5, '工业级编译器静态免杀管线：结合 OLLVM LLVM-IR 级控制流变形、AES 加密 PE 内存自映射与商业代码虚拟化，彻底击穿传统静态字节码特征。',
+        '在编译阶段开启 -fla (控制流平坦化)、-bcf (虚假控制流)、-sub (指令替换) 与 -split (基本块拆分)，再将载荷整包加密嵌入干净加载器并在运行时手动完成节区映射、重定位与 IAT 解析。',
+        [
+          { k: '静态结构与熵值启发式', v: '加载器导入表极简却包含高熵加密载荷段 (.data/.rsrc)，函数控制流呈现典型大型 switch 状态机分发器特征' },
+          { k: '运行时内存映射强锚点', v: '进程在匿名内存页手动完成 PE 头解析、重定位修复与 LoadLibrary/GetProcAddress 循环解析，随后跳转到无磁盘映射内存入口执行' }
+        ],
+        '面对 OLLVM 洗白的开源工具，纯静态字节码 YARA 必然失效！EDR 必须以“动态内存映射行为 + 无磁盘支撑可执行页 + API/协议行为链”为核心抓手。', 'AntiEDR_OLLVM_EncryptedPE'),
+      t5('T113', 'UDRL / KaynLdr / Crystal-Palace (模块化 PIC Loader)', '初始访问与执行', 'D089', 'C/C++', 5, '新一代模块化位置无关反射加载器体系（用户自定义反射加载器、前置型 KaynLdr 与 Crystal Palace PIC 框架）。',
+        '将加载器与后渗透载荷 DLL 解耦，采用位置无关代码 (PIC) 引导内存映射，执行完毕后立即抹除 PE 头与加载器自身内存，并支持可插拔挂载 PICO 休眠与栈伪造钩子。',
+        [
+          { k: '反射加载共性锚点', v: '遍历 PEB->InMemoryOrderModuleList 哈希解析 kernel32/ntdll 导出表；申请可执行私有内存页后抹除 MZ/PE 头部标志并取消原加载器页映射' },
+          { k: '线程入口特征', v: '新线程 StartAddress 或调用栈底层帧落于 MEM_PRIVATE 且无对应磁盘映像支撑的内存区域' }
+        ],
+        '不依赖特定加载器默认特征字节；聚焦 PEB 导出表遍历后的异常内存映射、被抹除 PE 头的私有可执行页及外联瞬间即时内存扫描。', 'Exec_Modular_UDRL_PICLoader'),
+      t5('T114', 'FreshyCalls / RecycledGate / SysWhispers4 / Acheron / Sysplant', '反EDR/BYOVD与免杀', 'D028', 'C/C++', 5, '新一代间接系统调用门控家族，演进自 Hell\'s/Halo\'s Gate，通过干净内存跳转或排序异常表精准解析 SSN 并隐蔽进入内核。',
+        '在目标函数被挂钩时自动寻找相邻干净函数或 ntdll 内部合法 syscall; ret 指令地址间接跳转执行，规避基于“直接从匿名内存执行 0F 05”的初级栈检测。',
+        [
+          { k: '间接跳转与栈帧锚点', v: 'ETW-TI 内核栈回溯显示直接返回地址位于 ntdll!Nt*+0x12，但紧邻的上一层返回帧却突兀跳回 MEM_PRIVATE 匿名可执行内存' },
+          { k: '静态解析特征', v: '手动解析 ntdll 异常目录 (.pdata / RUNTIME_FUNCTION) 或排序 Zw* 导出函数地址推算系统调用号' }
+        ],
+        '间接系统调用仅能骗过第一层返回地址！EDR 在内核态 ETW-TI 中必须执行多层调用栈完整回溯，校验整条栈链是否全部落于合法已签名映像模块内。', 'AntiEDR_IndirectSyscall_Gen2'),
+      t5('T115', 'Zilean / Cronos / DreamWalkers (新一代休眠混淆)', '反EDR/BYOVD与免杀', 'D032', 'C/C++', 5, '继 Ekko/Foliage 之后的新一代休眠加密与内存隐身实现，利用线程池等待对象、异步定时器与上下文切换在休眠期隐藏可执行载荷。',
+        '结合 RtlRegisterWait / NtSetTimer / NtContinue 与 ROP/Gadget 链在载荷休眠期将内存加密并降权为 RW/NOACCESS，同时掩盖定时器队列特征以逃避定期内存扫描。',
+        [
+          { k: '底层定时与等待 API 锚点', v: '高频编排 TpAllocWait / RtlRegisterWait / NtSetTimer + NtContinue + SystemFunction032/033 (RC4/AES) 加密同一私有内存区' },
+          { k: '周期性内存抖动特征', v: '私有内存区随 C2 心跳周期反复出现 PAGE_EXECUTE_READ <-> PAGE_READWRITE/NOACCESS 保护属性切换' }
+        ],
+        '定期休眠扫描极易扑空；核心对策是“事件驱动唤醒扫描”——在线程脱离等待态、首次触发网络外联或敏感内核回调的活跃毫秒内立即扫描其内存页。', 'AntiEDR_SleepObf_Gen2'),
+      t5('T116', 'SilentMoonwalk / VulcanRaven / CallStackMasker (调用栈伪造)', '反EDR/BYOVD与免杀', 'D032', 'C/C++', 5, '现代红队标配的动态调用栈伪造框架（常与休眠加密及间接系统调用联用），在发起敏感 API 前构造完全合法的合成栈帧。',
+        '通过解析合法系统 DLL 的 UNWIND_INFO 展开元数据，精准计算栈帧大小并利用 jmp [rbx] 等 Gadget 拼接出以 BaseThreadInitThunk / RtlUserThreadStart 收尾的逼真伪造调用栈。',
+        [
+          { k: '展开元数据与 Gadget 特征', v: '加载器在内存中扫描系统 DLL 的 .pdata / UNWIND_INFO 结构与特定寄存器跳转 Gadget (add rsp, X; ret / jmp rbx)' },
+          { k: '栈一致性与硬件检验', v: '软件栈帧表面合法，但存在非预期跨模块调用路径、缺失对应真实调用指令 (call 指令不匹配) 或与 Intel CET 硬件影子栈不一致' }
+        ],
+        '现代高阶载荷必然同时组合“间接调用 + 栈伪造 + 休眠加密”；EDR 应联动校验返回地址前的真实 call 指令合法性、利用硬件 CET 影子栈并结合进程行为图谱综合判定。', 'AntiEDR_CallStackSpoofing'),
+      t5('T117', 'Quishing-QR-Kit / Mobile-OutOfBand-Phish (二维码跨界钓鱼)', '初始访问与执行', 'D090', 'Python', 4, '面向企业邮件网关与终端边界盲区的二维码钓鱼投递模式，通过诱导员工使用个人手机扫码将入侵移出企业 EDR 视野。',
+        '在钓鱼邮件正文或 PDF 附件内嵌高仿真 MFA 重置/工资单二维码，员工使用未受控个人手机扫码访问反向代理登录页后直接失窃云会话令牌。',
+        [
+          { k: '邮件与附件特征', v: '外部邮件正文几乎无文本链接但包含高占比图片/SVG/HTML 表格拼绘二维码，解码 URL 指向新注册或仿冒品牌域名' },
+          { k: '云身份跨界行为锚点', v: '员工办公 PC 刚打开含二维码邮件，数十秒内其企业云账号即在陌生移动 ASN/非受管设备上完成异常登录或新 MFA 注册' }
+        ],
+        '单靠终端 EDR 无法覆盖个人手机！必须在邮件网关部署二维码图像解码拦截，并在云身份 IdP 侧强制绑定受管设备合规与抗钓鱼 FIDO2 密钥。', 'Init_Quishing_OutOfBand'),
+      t5('T118', 'Mimikatz-PtH / Rubeus-PtT / Certipy-PKINIT (凭据传递横向)', 'C2/代理与横向移动', 'D050', 'C#/.NET', 4, '将窃取的 NT Hash、Kerberos 票据或 PKINIT 证书直接注入当前会话完成无口令横向移动的典型工具组合。',
+        '通过 sekurlsa::pth 派生携带指定哈希的新登录会话、借 Rubeus ptt 将窃取/伪造票据载入内存缓存，或用 Certipy auth 凭证书直换 TGT 完成跨域/跨主机接管。',
+        [
+          { k: '登录与认证协议锚点', v: '终端产生异常 Logon Type 9 (NewCredentials / RunAs /netonly) 事件、LsaCallAuthenticationPackage 异常写票据或非预期 RC4/PKINIT 高权登录' },
+          { k: '跨机行为关联', v: '普通工作站账户在未发生交互式解锁的情况下突然凭高权票据/证书连续访问多台核心服务器管理共享' }
+        ],
+        '将域管等核心高权账号纳入 Protected Users 组禁用 NTLM 与 RC4，缩短票据生命周期，并在终端与域控联动审计 Logon Type 9 与异常票据跨机跳跃。', 'Lat_PtH_PtT_PKINIT'),
+      t5('T119', 'adconnectdump / ADSyncDecrypt / ADSyncCertDump', 'LSASS与凭据提取', 'D091', 'Python', 5, 'dirkjanm 维护的混合云 AD 同步服务器凭据提取套件，支持远程或本地提取并解密 MSOL_* DCSync 账号口令与新版 Entra Connect 同步证书。',
+        'adconnectdump.py 经 SMB/RemoteRegistry 协同 ADSyncQuery 查询 LocalDB 中的 mms_management_agent / mms_server_configuration 表，借助目标机 DPAPI 密钥解密连接器明文配置；ADSyncCertDump 则针对新版证书同步机制提取云端同步证书私钥。',
+        [
+          { k: '数据库与加密库强锚点', v: '非 miiserver.exe 进程连接 \\\\.\\pipe\\LOCALDB#*\\tsql\\query 执行 SELECT * FROM mms_management_agent / mms_server_configuration，或加载 mcrypt.dll / MetadirectoryServices.Cryptography.dll' },
+          { k: '远程提取与证书导出锚点', v: '远程向 Entra Connect 主机 ADMIN$ 写入并执行查询程序、触发 RemoteRegistry 导出 DPAPI 密钥，或陌生进程导出 ADSync 同步证书私钥' }
+        ],
+        '将 Entra Connect 服务器纳入与域控同级的 Tier-0 隔离资产；在同步服务器上对 LocalDB 管道、mcrypt.dll 加载及 ADSync 服务令牌模拟建立强告警，并在域控侧死盯 MSOL_* 账号从非同步服务器 IP 发起的 DCSync。', 'Cred_AdConnectDump_ADSync'),
+      t5('T120', 'ADSyncDump-BOF / AADInternals (ADSync 内存/PS 提取)', 'LSASS与凭据提取', 'D091', 'C/C++', 5, '面向实战免杀场景的 ADSync 凭据无文件提取实现：C2 内存 Beacon Object File (ADSyncDump-BOF) 与 PowerShell 框架 AADInternals。',
+        '无需向磁盘释放 Python/C# 二进制，直接在受控高权进程内存或 PowerShell 会话中调用 Get-AADIntSyncCredentials / 本地 ODBC/SQL 与 DPAPI 接口完成 MSOL_* 账号明文解密。',
+        [
+          { k: 'PowerShell 与托管模块锚点', v: 'PowerShell 4104 日志出现 Get-AADIntSyncCredentials / Get-AADIntSyncConfiguration / ADSyncDecrypt，或非官方宿主进程加载 Microsoft.DirectoryServices.MetadirectoryServices.Cryptography.dll' },
+          { k: '行为链与无文件特征', v: '无磁盘可疑二进制落盘，但陌生宿主进程（如 rundll32/powershell/dllhost）在同步服务器上突然模拟 NT SERVICE\\ADSync 令牌并连接 LocalDB 命名管道' }
+        ],
+        '针对内存 BOF 绕过静态查杀的特点，EDR 必须依托“进程上下文 + 行为链”检测：严禁除 miiserver.exe 以外的任何进程在同步服务器上加载 mcrypt.dll 或访问 ADSync LocalDB 管道，并同步在域控校验 MSOL_* 认证来源 IP。', 'Cred_ADSyncBOF_AADInternals')
     ];
 
     // =========================================================================
-    // 3. 6 条实战攻击链沙盘与反 EDR 6 层架构对抗数据
+    // 3. 7 条实战攻击链沙盘与反 EDR 6 层架构对抗数据
     // =========================================================================
     const ATTACK_CHAINS = [
       {
-        id: 'c1', name: '1. 现代勒索软件全链条 (边界 -> 提权 -> 静音 -> 勒索)',
-        desc: '从边界突破到土豆提权、LSASS 凭据窃取、Rclone 批量外传与间歇性勒索加密的典型双重勒索作战链。',
+        id: 'c1', name: '1. 现代勒索软件全链条 (土豆提权 -> LSASS -> 静音/删快照 -> 加密)',
+        desc: '从边界突破到本地土豆提权、LSASS 凭据窃取、Rclone 双重外传与高速间歇性加密的典型勒索作战链。',
         steps: [
-          { detailId: 'D007', tools: ['T43'], title: 'Web 边界突破与内存马', desc: '利用边界应用漏洞植入内存马或 Webshell 获取初始立足点。', intercept: true, note: 'EDR 截胡点：强阻断 Web 中间件派生交互式 Shell' },
-          { detailId: 'D020', tools: ['T01', 'T06'], title: '土豆家族提权至 SYSTEM', desc: '借服务账户模拟特权通过 GodPotato/PrintSpoofer 提升至最高权限。', intercept: true, note: 'EDR 截胡点：服务账户进程权限跃迁与管道模拟拦截' },
-          { detailId: 'D035', tools: ['T13', 'T14'], title: 'LSASS 凭据提取与横向', desc: '读取认证进程内存获取域管哈希，配合 NetExec 横向扩散。', intercept: true, note: 'EDR 截胡点：内核对象回调剥离 LSASS 读内存句柄' },
-          { detailId: 'D057', tools: ['T71'], title: '重命名 Rclone 批量窃密', desc: '高速打包并将核心业务文档外传至外部云存储实施双重勒索。', intercept: false },
-          { detailId: 'D058', tools: ['T72', 'T76'], title: '删快照与高速间歇性加密', desc: '销毁卷影备份并多线程间歇加密，触碰诱饵触发毫秒级阻断回滚。', intercept: true, note: '最后防线：卷影删除强阻断 + 诱饵文件触发回滚' }
+          { detailId: 'D007', tools: ['T43'], title: '边界 Web / VPN 突破落脚', desc: '利用边界应用漏洞获取受控主机服务账户权限。', intercept: true, note: 'EDR 截胡点：阻断 Web 中间件派生异常命令行/脚本' },
+          { detailId: 'D020', tools: ['T01', 'T06'], title: 'GodPotato / PrintSpoofer 本地提权', desc: '滥用服务账户 SeImpersonate 特权通过命名管道模拟跃升至 SYSTEM。', intercept: true, note: 'EDR 截胡点：服务账户完整性跃迁 + 异常管道模拟阻断' },
+          { detailId: 'D035', tools: ['T13', 'T14'], title: 'LSASS 凭据转储与内网横向', desc: '提取高权会话哈希与域票据，经 SMB/WinRM 批量扩散内网。', intercept: true, note: 'EDR 截胡点：内核对象回调拦截非白名单读取 LSASS' },
+          { detailId: 'D057', tools: ['T71'], title: '重命名 Rclone 批量外传核心数据', desc: '加密前高速将敏感业务文档上传至外部云存储实施双重敲诈。', intercept: false },
+          { detailId: 'D058', tools: ['T72', 'T76'], title: '清除卷影快照与间歇性勒索加密', desc: '挂起日志线程、销毁卷影副本并多线程间歇加密业务文件。', intercept: true, note: '最后防线：卷影强阻断 + 隐藏诱饵毫秒级终止与文件回滚' }
         ]
       },
       {
@@ -1793,36 +2025,35 @@
         ]
       },
       {
-        id: 'c3', name: '3. AD 域控沦陷与协议层全域接管链',
-        desc: '避开终端磁盘查杀，围绕 LDAP 关系测绘、强制认证中继、ADCS 证书提权与 DCSync 实现全域接管。',
+        id: 'c3', name: '3. AD 域控沦陷与票据全链 (测绘 -> 强制认证/ADCS -> DCSync)',
+        desc: '围绕域内权限关系测绘、认证强制中继、证书模板提权与目录复制实现全域接管的典型域渗透链路。',
         steps: [
-          { detailId: 'D047', tools: ['T56'], title: 'SharpHound 全量域关系测绘', desc: '批量拉取域内对象、会话与 ACL 权限定位抵达域管最短路径。', intercept: true, note: '截胡点：非管理终端短时全量 LDAP 枚举异常告警' },
-          { detailId: 'D045', tools: ['T27'], title: 'PetitPotam 强制域控认证', desc: '滥用远程 RPC 接口诱导高权服务器主动回连发起认证。', intercept: true, note: '截胡点：监测域控主动向办公网段发起出站 SMB/HTTP 连接' },
-          { detailId: 'D026', tools: ['T26'], title: 'Certipy 滥用 ADCS 提权', desc: '通过中继或危险模板申请域管身份证书并换取高权票据。', intercept: false },
-          { detailId: 'D044', tools: ['T28', 'T25'], title: 'DCSync 同步全量凭据', desc: '模拟域控远程拉取全量域账户哈希与 krbtgt 密钥。', intercept: true, note: '最高危截胡点：非域控主机发起目录复制实时阻断告警' },
-          { detailId: 'D041', tools: ['T21'], title: 'Skeleton Key / 伪造票据驻留', desc: '在域控内存植入万能密码并签发持久化伪造票据。', intercept: false }
+          { detailId: 'D047', tools: ['T56'], title: 'LDAP 高频域关系测绘', desc: '批量拉取域内用户、组、ACL 与会话定位通往域管的最短路径。', intercept: true, note: 'EDR 截胡点：域控侧识别单一终端高频全量目录枚举' },
+          { detailId: 'D045', tools: ['T27'], title: '强制认证中继 (PetitPotam / Coercer)', desc: '诱导域控或关键服务器向可控节点发起认证并中继至证书服务。', intercept: true, note: 'EDR 截胡点：监测域控主动向普通终端发起出站 SMB/HTTP' },
+          { detailId: 'D026', tools: ['T26'], title: 'ADCS 证书模板缺陷提权', desc: '利用 ESC1/ESC4/ESC8 申请域管身份证书并通过 PKINIT 换取票据。', intercept: false },
+          { detailId: 'D044', tools: ['T25', 'T28'], title: 'DCSync 与伪造票据接管全域', desc: '模拟域控同步全量哈希，结合伪造票据或 Skeleton Key 长期驻留。', intercept: true, note: '最高危截胡点：阻断非域控主机发起 DRSUAPI 目录复制' }
         ]
       },
       {
-        id: 'c4', name: '4. 反 EDR 专项致盲 (断网 + 清空队列 + BYOVD)',
-        desc: '获取高权限后专门针对终端防护组件实施用户态脱钩、多路径断网静音、刷爆/清空离线推送队列与内核拆解。',
+        id: 'c4', name: '4. 反 EDR 网络静音、队列破坏与管道绕过链',
+        desc: '通过 WFP/QoS/NRPT 断网、刷爆离线推送队列、命令行填充绕过索引与 BYOVD 拆解回调实现静默致盲。',
         steps: [
-          { detailId: 'D028', tools: ['T29', 'T30'], title: 'Indirect Syscall 绕过用户态钩子', desc: '动态推算系统调用号跳过用户态安全监控函数。', intercept: true, note: 'EDR 截胡点：内核回调校验调用栈返回地址合法性' },
-          { detailId: 'D061', tools: ['T77', 'T75', 'T73'], title: 'NRPT / QoS / WFP 切断 EDR 上报网', desc: '借域名策略黑洞、8bps 限速或 WFP 阻断令 EDR 彻底离线且不触发常规告警。', intercept: true, note: 'EDR 截胡点：自检清理 NRPT/QoS/WFP + 备用直连信道与云端心跳失联告警' },
-          { detailId: 'D062', tools: ['T78', 'T79'], title: '刷爆 FIFO / 清空本地日志推送队列', desc: '在断网期间制造遥测洪水覆盖离线缓存，或停用 ETW 会话/截断本地队列，彻底阻止恢复联网后补传。', intercept: true, note: 'EDR 截胡点：高危告警独立优先级队列 + 缓存目录 Minifilter 自保护 + EventsLost 告警' },
-          { detailId: 'D033', tools: ['T31', 'T32'], title: 'BYOVD 摘除内核回调/强杀代理', desc: '加载脆弱签名驱动清空内核监控回调表。', intercept: true, note: 'EDR 截胡点：内核驱动加载回调强制拦截脆弱驱动黑名单' },
-          { detailId: 'D039', tools: ['T17'], title: 'PPL 边界突破转储凭据', desc: '绕过受保护进程隔离提取核心认证进程内存。', intercept: false }
+          { detailId: 'D060', tools: ['T75', 'T73', 'T74'], title: 'QoS 极低速限流 / WFP 静音 EDR', desc: '将 EDR 进程出站限速至 8~10 bps 或添加 WFP 阻断规则掐断实时上报。', intercept: true, note: 'EDR 截胡点：本地自检清理 QoS/WFP 规则 + 带外日志与云端心跳失联' },
+          { detailId: 'D061', tools: ['T77'], title: 'NRPT / 静态黑洞路由 / 代理断网', desc: '篡改名称解析策略表或路由表制造无丢包审计的静默断网窗口。', intercept: false },
+          { detailId: 'D062', tools: ['T78', 'T79'], title: '刷爆 FIFO 离线队列 / 停用 ETW 会话', desc: '在断网期间用海量良性噪声冲刷离线缓存队列，消除恢复联网后的补传告警。', intercept: true, note: '架构防线：高危告警独占独立优先级队列 + Minifilter 缓存目录防篡改' },
+          { detailId: 'D080', tools: ['T102'], title: '命令行填充绕过 ES ignore_above: 1024', desc: '在恶意脚本前垫长无意义内容撑破索引阈值，令后端索引规则失明。', intercept: true, note: '架构防线：实时检测左移至流式引擎 + 长度/重复度元数据 + wildcard 字段' },
+          { detailId: 'D033', tools: ['T31', 'T32'], title: 'BYOVD 脆弱驱动摘除内核回调', desc: '加载已知漏洞合法驱动清空内核监控回调或强杀受保护安全代理。', intercept: true, note: '底层防线：内核驱动加载黑名单拦截 + 回调表周期自检' }
         ]
       },
       {
-        id: 'c5', name: '5. Linux 服务器与云原生入侵链',
-        desc: '针对云主机与 Linux 核心业务服务器的元数据窃密、内核/PAM 底层驻留与隧道横向链条。',
+        id: 'c5', name: '5. Linux 服务器与云原生入侵链 (无文件 -> 逃逸 -> 致盲 -> 驻留)',
+        desc: '针对云主机、容器节点与 Linux 核心业务服务器的无文件内存执行、容器逃逸、凭证窃取、审计致盲与内核驻留全链条。',
         steps: [
-          { detailId: 'D007', tools: ['T43'], title: '边界应用 RCE 获取初始权限', desc: '突破公网 Web/容器服务获取主机命令执行能力。', intercept: true, note: '截胡点：阻断 Web 服务进程派生交互式终端' },
-          { detailId: 'D048', tools: ['T58'], title: '探测云元数据 IMDS 角色密钥', desc: '请求 169.254.169.254 窃取云实例临时高权角色凭据。', intercept: true, note: '截胡点：强制 IMDSv2 + 审计非初始化进程访问元数据' },
-          { detailId: 'D027', tools: ['T67'], title: 'SUID / 内核提权至 Root', desc: '利用配置缺陷或内核漏洞实现宿主机最高权限跃迁。', intercept: false },
-          { detailId: 'D018', tools: ['T64', 'T65'], title: 'PAM / ld.so.preload / eBPF 驻留', desc: '篡改认证模块或挂载隐蔽内核程序实现长期隐身控制。', intercept: true, note: '截胡点：系统关键库 FIM 保护 + bpf()/LKM 加载审计' },
-          { detailId: 'D052', tools: ['T55'], title: 'Ligolo-ng / Chisel 穿透内网', desc: '搭建虚拟网卡高速反向隧道横向渗透隔离业务网段。', intercept: false }
+          { detailId: 'D070', tools: ['T92', 'T43'], title: '边界突破与 memfd 无文件执行', desc: '突破 Web/容器边界后直接通过内存匿名描述符加载 ELF 载荷，规避磁盘静态查杀。', intercept: true, note: 'EDR 截胡点：阻断 Web 派生异常 Shell 与 eBPF 拦截未知内存文件执行' },
+          { detailId: 'D073', tools: ['T95', 'T58'], title: '容器逃逸与云/集群令牌窃取', desc: '利用容器高危挂载突破命名空间隔离至宿主机，并窃取云元数据或集群服务账号令牌。', intercept: true, note: 'EDR 截胡点：监控容器访问控制套接字、跨命名空间操作与元数据探测' },
+          { detailId: 'D076', tools: ['T98', 'T67'], title: 'SSH 代理劫持与本地提权', desc: '复用运维人员活跃认证代理套接字或借特权位/内核缺陷提升至 Root 权限。', intercept: false },
+          { detailId: 'D075', tools: ['T97', 'T84'], title: '审计致盲与 io_uring 绕过', desc: '尝试清空审计规则、限速静音 Agent 或改走异步环形 I/O 绕过传统系统调用追踪。', intercept: true, note: 'EDR 截胡点：Auditd 不可变锁定 + 监控下沉至 eBPF LSM/VFS 内核层' },
+          { detailId: 'D018', tools: ['T64', 'T65', 'T94', 'T99', 'T100', 'T101'], title: 'PAM / NSS / SSH / eBPF / initramfs 隐蔽驻留', desc: '篡改认证与 NSS 库、寄生 OpenSSH 配置、挂载内核程序或植入早期启动镜像实现高隐蔽自愈控制。', intercept: true, note: '最后防线：核心库与 /boot FIM 保护 + 内核模块签名强制与 bpf() 审计' }
         ]
       },
       {
@@ -1835,16 +2066,27 @@
           { detailId: 'D065', tools: ['T83', 'T84', 'T85'], title: 'Minifilter 分离 / io_uring / SafeBoot 致盲', desc: '卸载卷微过滤实例、Linux 改走 io_uring 异步 I/O，或改写引导重启进安全模式跳过 EDR。', intercept: true, note: 'EDR 截胡点：ELAM+SafeBoot 注册 + 挂载自检 + Linux LSM/VFS 下沉' },
           { detailId: 'D067', tools: ['T87'], title: 'BYOVM / WSL2 跨界挂载宿主机磁盘加密', desc: '在便携微型虚拟机内部挂载 C:\\ 实施勒索加密，宿主机仅见合法虚拟化进程读写。', intercept: true, note: '最后防线：严禁虚拟化进程免检白名单 + 诱饵文件覆盖跨界 I/O 阻断' }
         ]
+      },
+      {
+        id: 'c7', name: '7. 跨边界与启动期竞态对抗链 (Quishing -> OLLVM/UDRL -> 9秒窗 -> VerifierDlls)',
+        desc: '融合跨设备二维码突破、编译器级静态免杀与栈伪造、9 秒启动期竞态致盲以及绕过 Autoruns 的冷门/固件级持久化全链。',
+        steps: [
+          { detailId: 'D090', tools: ['T117', 'T42'], title: 'Quishing 二维码跨设备钓鱼', desc: '诱导员工用无 EDR 个人手机扫码登录，配合 AiTM 截获云会话与入口凭据。', intercept: true, note: 'XDR 截胡点：邮件二维码解码 + IdP 强制受管设备合规与 FIDO2' },
+          { detailId: 'D089', tools: ['T112', 'T113'], title: 'OLLVM 静态洗白 + 模块化 PIC 加载器', desc: '通过 LLVM-IR 控制流平坦化与 UDRL/Crystal Palace 内存自映射规避静态查杀。', intercept: true, note: 'EDR 截胡点：监测 MEM_PRIVATE 线程入口与运行时 PE 自映射行为' },
+          { detailId: 'D032', tools: ['T114', 'T115', 'T116'], title: '间接调用 + 休眠加密 + 调用栈伪造三件套', desc: '组合 Indirect Syscall、Zilean/Cronos 休眠与 SilentMoonwalk 伪造合法调用栈。', intercept: true, note: 'EDR 截胡点：内核多层栈回溯 + 校验真实 call 指令 + 唤醒态即时内存扫描' },
+          { detailId: 'D084', tools: ['T107', 'T108'], title: '9 秒启动期竞态致盲 & 内核 Fail-Open 施压', desc: '抢在用户态规则下发前投毒禁用安全服务，或施压事件池试探驱动 Fail-Open 缝隙。', intercept: true, note: 'EDR 架构红线：DriverEntry 零毫秒硬编码内核自保护 + WESP 全表面监控' },
+          { detailId: 'D086', tools: ['T109', 'T110'], title: 'VerifierDlls / PortMonitor / UEFI / 云 IAM 驻留', desc: '植入绕过 Autoruns 的冷门系统持久化，并在固件或云控制面保留脱机后门。', intercept: true, note: '最后防线：扩展内核注册表回调覆盖冷门分支 + Secure Boot 与云 IAM 联动审计' }
+        ]
       }
     ];
 
     const ANTI_EDR_LAYERS = [
-      { layer: 'L1 脚本、应用与规则欺骗层', color: '#38bdf8', attack: 'MotW 剥离、CLR/.NET 内存加载、Electron ASAR 寄生、PEB 挂起态参数欺骗、跨重启低频拆链、超大 PE 补零与 ZipBomb 超时绕过', defense: '二次参数校验、禁止给大厂白进程开无限制免检、监控 ASAR 完整性、跳过冗余 Overlay 扫描并将超时样本转为行为重点态、演进跨重启因果图' },
-      { layer: 'L2 Win32 / NTDLL 与无敏感 API 内存层', color: '#a855f7', attack: 'NTDLL Unhooking、Direct/Indirect Syscalls、Mockingjay (借合法 DLL 自带 RWX 节)、Dirty Vanity (Fork 注入)、Page Guard 按需解密、免碰 LSASS 的 CredUI/恶意 Credential Provider', defense: '核心拦截下沉内核回调、收敛带 RWX 节的老旧签名 DLL、审计跨进程 Section/Fork 与异常 Page Guard、拦截 LogonUI 加载未签名模块' },
-      { layer: 'L3 ETW / AMSI / WNF 与网络/队列致盲层', color: '#f59e0b', attack: 'Patch EtwEventWrite/AmsiScanBuffer、HWBP 绕过、Phant0m 挂起日志线程、EDRSilencer (WFP)/EDRPrison (WinDivert)/EDRChoker (QoS 限速)/NRPT 黑洞路由断网、TelemetryFlooder 刷爆 FIFO 推送队列、TraceWiper 停用 ETW 会话与清空离线缓存', defense: '高危告警与普通遥测分离至独立持久化优先级队列防 FIFO 驱逐、Minifilter 自保护本地缓存目录、监测 ETW EventsLost 洪峰、自检清理 NRPT/WFP/QoS 限速阻断并辅以带外转发与云端心跳失联告警' },
-      { layer: 'L4 内核回调、Minifilter 与 Linux I/O 盲区层', color: '#ef4444', attack: 'Process Ghosting/Herpaderping、Module Stomping、PoolParty、休眠加密 (Ekko)、原始磁盘卷解析、Minifilter 实例分离/压制 (fltmc detach)、Linux io_uring 异步无 Syscall I/O', defense: '校验进程映像与磁盘一致性、唤醒态即时内存扫描、拒绝非授权 FilterUnloadCallback 并周期自检各卷挂载状态、Linux 监控全面下沉至 LSM/VFS 内核钩子层' },
-      { layer: 'L5 驱动 BYOVD、引导与 PPL 边界层', color: '#10b981', attack: 'BYOVD 脆弱驱动摘除回调/强杀代理 (EDRSandblast/Backstab)、PPLdump 已知库劫持、WerFaultSecure 滥用、安全模式重启致盲 (SafeBoot)、Job Object 资源饿死', defense: '驱动加载回调强制拦截脆弱驱动黑名单、注册 ELAM 与 SafeBoot\\Network 启动清单并拦截异常 bcdedit、内核句柄回调禁止外部降权或绑定 Job Object' },
-      { layer: 'L6 视野外边界 (BYOVM) 与 Agent 自身健壮层', color: '#f43f5e', attack: 'BYOVM 便携虚拟机 (QEMU/VirtualBox) 与 WSL2 跨界挂载宿主机磁盘加密、TOCTOU NTFS 符号链接 + OpLock 借 EDR SYSTEM 权限删文件/提权、畸形 PE/JSON 解析崩溃与规则引擎 ReDoS 卡死', defense: '严禁虚拟化进程免检并让防勒索诱饵覆盖跨界 I/O；隔离/删除用户目录文件必须 Impersonation 模拟低权令牌 + FILE_OPEN_REPARSE_POINT 防竞态；采用线性正则 (RE2) + 低权解析沙箱' }
+      { layer: 'L1 脚本、应用与规则欺骗层', color: '#38bdf8', attack: 'Quishing 跨设备钓鱼、MotW 剥离、AppLocker/WDAC/ASR 绕过、PowerShell v2 降级绕过 CLM/AMSI、OLLVM 编译变形、Electron ASAR 寄生、PEB 挂起态参数欺骗、超大 PE 补零与 ZipBomb 超时绕过、绕过 Autoruns 的 VerifierDlls/PortMonitor/W32Time/环境变量 AppDomain、Linux udev/MOTD/OpenSSH/NSS 驻留', defense: '卸载 PSv2 引擎并拦截降级、二次参数校验、禁止给大厂白进程开无限制免检、扩展内核注册表回调覆盖全部冷门持久化分支、邮件二维码解码与 IdP 合规校验、跳过冗余 Overlay 并将超时样本转为行为重点态、演进跨重启因果图' },
+      { layer: 'L2 Win32 / NTDLL 与跨平台内存隐身层', color: '#a855f7', attack: 'NTDLL Unhooking、Direct/Indirect Syscalls (FreshyCalls/RecycledGate/SysWhispers4/Acheron)、模块化 PIC 加载器 (UDRL/Kayn/Crystal Palace)、调用栈伪造 (SilentMoonwalk/VulcanRaven)、Mockingjay (RWX 合法 DLL)、Dirty Vanity (Fork 注入)、Page Guard 按需解密、Linux memfd 无文件执行与 ptrace 注入', defense: '核心拦截下沉内核回调、内核多层调用栈回溯并校验真实 call 指令与硬件 CET 影子栈、以 PsCreateThreadNotifyNonSystem 校验 MEM_PRIVATE 线程入口、收敛带 RWX 节的老旧签名 DLL、Linux 侧通过 eBPF LSM 监控 memfd 与 ptrace' },
+      { layer: 'L3 ETW / AMSI / Auditd 与网络/队列致盲层', color: '#f59e0b', attack: 'Patch EtwEventWrite/AmsiScanBuffer、HWBP 绕过、Phant0m 挂起日志线程、WFP/WinDivert/QoS 限速/NRPT 黑洞断网、TelemetryFlooder 刷爆 FIFO 队列、命令行填充绕过 SIEM/ES ignore_above: 1024 索引阈值与采集截断、Linux Auditd 规则清空与防火墙/tc 限速静音', defense: '高危告警与普通遥测分离至独立持久化优先级队列防 FIFO 驱逐、实时检测左移至流式引擎并增加命令行长度/重复度元数据告警与 ES wildcard 索引、Minifilter 自保护缓存目录、Linux Auditd 不可变锁定、自检清理网络限速阻断并辅以带外转发与云端心跳失联告警' },
+      { layer: 'L4 内核回调、Minifilter 与传感器盲区层', color: '#ef4444', attack: 'Process Ghosting/Herpaderping/TxF Doppelgänging、Module Stomping、PoolParty、新一代休眠加密 (Ekko/Zilean/Cronos/DreamWalkers)、原始磁盘卷解析、Minifilter 实例分离 (fltmc detach)、PreviousMode=KernelMode 门控与事件池耗尽 Fail-Open 缝隙、Linux io_uring 异步无 Syscall I/O 与 eBPF Rootkit', defense: '参考 WESP 补齐全表面传感器：检查 IoGetTransactionParameterBlock 抓 TxF、增补 ExDesktopObjectType 桌面句柄监控、缓冲池耗尽触发高危自举告警严禁静默放行、唤醒态即时内存扫描、拒绝非授权 FilterUnloadCallback、Linux 监控全面下沉至 eBPF LSM/VFS 内核钩子层' },
+      { layer: 'L5 驱动 BYOVD、启动竞态、固件与 PPL 边界层', color: '#10b981', attack: 'EDR 启动期 9 秒竞态窗口致盲 (Unarmed Window)、BYOVD 脆弱驱动摘除回调/强杀代理、PPLdump 已知库劫持、WerFaultSecure 滥用、安全模式重启致盲 (SafeBoot)、Job Object 资源饿死、UEFI Bootkit / ESP 引导分区篡改、Linux 未签名内核模块与 initramfs/binfmt_misc 早期植入', defense: 'DriverEntry 零毫秒启用硬编码/本地持久化内核自保护绝不等用户态握手、驱动加载回调强制拦截脆弱驱动黑名单、注册 ELAM 与 SafeBoot\\Network 启动清单并拦截异常 bcdedit、开启 UEFI Secure Boot/TPM 度量与 ESP 写入监控、Linux 开启内核模块强制签名与 /boot IMA 校验' },
+      { layer: 'L6 视野外边界 (BYOVM / 容器 / 云控制面) 与 Agent 自身健壮层', color: '#f43f5e', attack: 'BYOVM 便携虚拟机与 WSL2 跨界挂载宿主机磁盘加密、Linux 容器逃逸 (特权容器/控制套接字/命名空间突破)、云 IAM 长期密钥与联邦信任后门、TOCTOU 符号链接竞态借 EDR 提权、畸形样本解析崩溃与规则引擎 ReDoS 卡死', defense: '严禁虚拟化进程免检并让诱饵覆盖跨界 I/O；宿主机侧收敛特权容器并审计跨命名空间突破；云控制面 IAM 变更接入 XDR 联动审计；隔离删除必须 Impersonation 降权 + 防重解析点；采用线性正则 (RE2) + 低权解析沙箱' }
     ];
 
     // =========================================================================
@@ -1892,9 +2134,26 @@
     const STORE_STAR = 'rt_v4_star_v2';
     const STORE_NOTE = 'rt_v4_note_v2';
 
-    let statusMap = JSON.parse(localStorage.getItem(STORE_ST) || '{}');
-    let starSet = new Set(JSON.parse(localStorage.getItem(STORE_STAR) || '[]'));
-    let notesMap = JSON.parse(localStorage.getItem(STORE_NOTE) || '{}');
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // 沙箱 iframe 禁用 localStorage 时静默降级至内存态
+      }
+    }
+
+    let statusMap = safeLoadJSON(STORE_ST, {});
+    let starSet = new Set(safeLoadJSON(STORE_STAR, []));
+    let notesMap = safeLoadJSON(STORE_NOTE, {});
 
     const groupIndex = {};
     const detailIndex = {};
@@ -1945,10 +2204,10 @@
     let isFullscreen = false;
     let activeDrawer = { type: null, id: null }; // 'detail' | 'tool'
 
-    // 默认首次加载展开：TA0004 土豆家族 + TA0005 EDR 网络静音/队列/BYOVM/TOCTOU + TA0006 LSASS
+    // 默认首次加载展开：TA0004 土豆家族 + TA0005 内核/启动竞态/网络静音/管道/BYOVM + TA0006 LSASS
     let expL2 = new Set(['TA0004', 'TA0005', 'TA0006']);
-    let expL3 = new Set(['L3-08', 'L3-20', 'L3-21', 'L3-13']);
-    let expL4 = new Set(['D020', 'D021', 'D022', 'D023', 'D059', 'D060', 'D061', 'D062', 'D067', 'D068', 'D035', 'D036', 'D037', 'D038', 'D039', 'D040', 'D041']);
+    let expL3 = new Set(['L3-08', 'L3-12', 'L3-20', 'L3-21', 'L3-13']);
+    let expL4 = new Set(['D020', 'D021', 'D022', 'D023', 'D084', 'D085', 'D059', 'D060', 'D061', 'D062', 'D080', 'D067', 'D068', 'D035', 'D036', 'D037', 'D038', 'D039', 'D040', 'D041']);
 
     let tf = { x: 30, y: 30, scale: 0.78 };
     let isDragging = false;
@@ -1973,7 +2232,6 @@
       const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
       document.getElementById('st-l3').textContent = totalL3;
       document.getElementById('st-l4').textContent = totalL4;
-      document.getElementById('st-gap').textContent = totalGap;
       document.getElementById('st-l5').textContent = TOOLS.length;
       document.getElementById('st-pct').textContent = `${pct}% (${done}/${allIds.length})`;
     }
@@ -1982,7 +2240,6 @@
     // 6. 视图 1：5 级交互式 SVG 拓扑树（动态测宽零截断）
     // =========================================================================
     function matchDetailTree(d) {
-      if (treeFilter === 'gap' && !d.isGap) return false;
       if (treeFilter === 'hasTool' && d.tools.length === 0) return false;
       if (['Windows', 'Linux', 'AD', 'Cloud'].includes(treeFilter) && !d.platform.includes(treeFilter)) return false;
       const q = treeSearch.trim().toLowerCase();
@@ -2022,12 +2279,14 @@
         return;
       }
 
-      if (q || treeFilter === 'gap') {
+      if (q || treeFilter !== 'all') {
         visStages.forEach(st => {
           expL2.add(st.id);
           st.visGroups.forEach(g => {
             expL3.add(g.id);
-            if (q) g.visDetails.forEach(d => expL4.add(d.id));
+            if (q || ['Windows', 'Linux', 'AD', 'Cloud'].includes(treeFilter)) {
+              g.visDetails.forEach(d => expL4.add(d.id));
+            }
           });
         });
       }
@@ -2054,10 +2313,9 @@
             if (w3 > maxW3) maxW3 = w3;
             if (expL3.has(g.id)) {
               g.visDetails.forEach(d => {
-                const gapW = d.isGap ? 38 : 0;
                 const toolW = d.tools.length ? 64 : 0;
                 const starW = starSet.has(d.id) ? 15 : 0;
-                const w4 = measurePx(d.name, F4) + 32 + gapW + toolW + starW;
+                const w4 = measurePx(d.name, F4) + 32 + toolW + starW;
                 widths[d.id] = w4;
                 if (w4 > maxW4) maxW4 = w4;
                 if (expL4.has(d.id)) {
@@ -2214,23 +2472,15 @@
             </g>`;
             rightCursor -= 5;
           }
-          let gapSvg = '';
-          if (n.data.isGap) {
-            const gw = 32;
-            rightCursor -= gw;
-            gapSvg = `<rect x="${rightCursor}" y="5.5" width="${gw}" height="18" rx="4" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.6)" stroke-width="0.9"></rect>
-              <text x="${rightCursor + gw / 2}" y="18" text-anchor="middle" fill="#fcd34d" font-size="9.2" font-weight="700">补盲</text>`;
-            rightCursor -= 4;
-          }
           const starSvg = starSet.has(n.data.id)
             ? `<text x="${rightCursor - 10}" y="${H4 / 2 + 4}" fill="#fbbf24" font-size="11">★</text>`
             : '';
 
           g.innerHTML = `
-            <rect class="nbg" width="${n.w}" height="${H4}" rx="6.5" fill="#0e1422" stroke="${n.data.isGap ? 'rgba(245,158,11,0.45)' : '#263654'}" stroke-width="1"></rect>
+            <rect class="nbg" width="${n.w}" height="${H4}" rx="6.5" fill="#0e1422" stroke="#263654" stroke-width="1"></rect>
             <circle cx="11" cy="${H4 / 2}" r="3.6" fill="${dotC}"></circle>
             <text x="21" y="${H4 / 2 + 3.8}" fill="#e2e8f0" font-size="11.2">${escapeHtml(n.data.name)}</text>
-            ${starSvg}${gapSvg}${toolSvg}
+            ${starSvg}${toolSvg}
           `;
           g.onclick = e => {
             if (e.target.closest('.l4-tgl')) {
@@ -2301,8 +2551,8 @@
       document.getElementById('tree-search').value = '';
       document.getElementById('tree-filter').value = 'all';
       expL2 = new Set(['TA0004', 'TA0005', 'TA0006']);
-      expL3 = new Set(['L3-08', 'L3-20', 'L3-21', 'L3-13']);
-      expL4 = new Set(['D020', 'D021', 'D022', 'D023', 'D059', 'D060', 'D061', 'D062', 'D067', 'D068', 'D035', 'D036', 'D037', 'D038', 'D039', 'D040', 'D041']);
+      expL3 = new Set(['L3-08', 'L3-12', 'L3-20', 'L3-21', 'L3-13']);
+      expL4 = new Set(['D020', 'D021', 'D022', 'D023', 'D084', 'D085', 'D059', 'D060', 'D061', 'D062', 'D080', 'D067', 'D068', 'D035', 'D036', 'D037', 'D038', 'D039', 'D040', 'D041']);
       renderTree(true);
     }
 
@@ -2360,7 +2610,6 @@
       TAXONOMY.forEach(st => {
         const groups = st.groups.map(g => {
           const dets = g.details.map(x => detailIndex[x.id]).filter(d => {
-            if (mxGapOnly && !d.isGap) return false;
             if (mxStarOnly && !starSet.has(d.id) && !d.tools.some(t => starSet.has(t.id))) return false;
             if (plat !== 'all' && !d.platform.includes(plat)) return false;
             if (stF !== 'all' && getStatus(d.id) !== stF) return false;
@@ -2392,7 +2641,6 @@
                     <button class="l4-chip" style="border-left:3px solid ${getHeatColor(d, heat, st.color)}" onclick="openDrawer('detail','${d.id}')">
                       <span class="dot" style="background:${getStatusColor(getStatus(d.id))}"></span>
                       <span>${escapeHtml(d.name)}</span>
-                      ${d.isGap ? '<span class="gap-tag">补盲</span>' : ''}
                       ${d.tools.length ? `<span class="tool-tag">${d.tools.length}工具</span>` : ''}
                     </button>
                   `).join('')}
@@ -2409,11 +2657,6 @@
       }
     }
 
-    function toggleMxGap() {
-      mxGapOnly = !mxGapOnly;
-      document.getElementById('mx-gap-btn').classList.toggle('inactive', !mxGapOnly);
-      renderMatrix();
-    }
     function toggleMxStar() {
       mxStarOnly = !mxStarOnly;
       const b = document.getElementById('mx-star-btn');
@@ -2423,7 +2666,7 @@
     }
 
     // =========================================================================
-    // 8. 视图 3：开源工具特征库工作台 (75 款工具)
+    // 8. 视图 3：开源工具特征库工作台 (renderHub)
     // =========================================================================
     function renderHub() {
       const q = document.getElementById('hub-search').value.trim().toLowerCase();
@@ -2436,30 +2679,40 @@
         if (lang !== 'all' && t.lang !== lang) return false;
         if (stF !== 'all' && getStatus(t.id) !== stF) return false;
         if (!q) return true;
-        return t.name.toLowerCase().includes(q) || t.family.toLowerCase().includes(q) ||
-          t.desc.toLowerCase().includes(q) || (t.detailName || '').toLowerCase().includes(q) ||
-          t.anchors.some(a => a.k.toLowerCase().includes(q) || a.v.toLowerCase().includes(q));
+        return (
+          t.name.toLowerCase().includes(q) ||
+          t.family.toLowerCase().includes(q) ||
+          t.lang.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q) ||
+          t.impl.toLowerCase().includes(q) ||
+          (t.detailName || '').toLowerCase().includes(q) ||
+          (t.mitre || '').toLowerCase().includes(q) ||
+          t.anchors.some(a => a.k.toLowerCase().includes(q) || a.v.toLowerCase().includes(q))
+        );
       });
 
-      document.getElementById('hub-count').textContent = `当前显示 ${list.length} / ${TOOLS.length} 款工具`;
+      document.getElementById('hub-count').textContent = `匹配 ${list.length} / ${TOOLS.length} 款工具`;
       const tbody = document.getElementById('hub-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--text-muted);">未找到匹配的开源工具或特征锚点。</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:38px;color:var(--text-muted);">未找到匹配的开源工具或特征锚点。</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list.map(t => {
         const st = getStatus(t.id);
+        const dotC = getStatusColor(st);
+        const stLbl = getStatusLabel(st, true);
+        const anchorSummary = t.anchors[0] ? t.anchors[0].v : t.desc;
         return `
           <tr onclick="openDrawer('tool','${t.id}')">
-            <td style="font-family:var(--font-mono);font-weight:700;color:#e9d5ff;">
+            <td style="font-family:var(--font-mono);font-weight:700;color:#e9d5ff;white-space:nowrap;">
               ${escapeHtml(t.name)} ${starSet.has(t.id) ? '<span style="color:#fbbf24;">★</span>' : ''}
             </td>
-            <td style="white-space:nowrap;"><span class="meta-pill" style="color:#67e8f9;">${escapeHtml(t.family)}</span></td>
-            <td style="color:#cbd5e1;">${escapeHtml(t.detailName || t.detailId)}</td>
+            <td style="white-space:nowrap;"><span class="meta-pill" style="color:#67e8f9;border-color:rgba(6,182,212,0.35);">${escapeHtml(t.family)}</span></td>
+            <td style="color:#cbd5e1;max-width:260px;">${escapeHtml(t.detailName || t.detailId)}</td>
             <td style="font-family:var(--font-mono);color:var(--text-muted);white-space:nowrap;">${escapeHtml(t.lang)}</td>
-            <td style="font-family:var(--font-mono);font-size:11.3px;color:#94a3b8;max-width:340px;">${escapeHtml(t.anchors[0] ? t.anchors[0].v : '')}</td>
-            <td style="white-space:nowrap;"><span class="dot" style="background:${getStatusColor(st)};margin-right:6px;"></span>${getStatusLabel(st, true)}</td>
+            <td style="font-family:var(--font-mono);font-size:11.3px;color:var(--text-muted);max-width:340px;">${escapeHtml(anchorSummary)}</td>
+            <td style="white-space:nowrap;"><span class="dot" style="background:${dotC};margin-right:6px;"></span>${stLbl}</td>
             <td><button class="btn btn-cyan" style="padding:2px 8px;font-size:11px;" onclick="event.stopPropagation();locateInTree('${t.detailId}','${t.id}')">拓扑定位</button></td>
           </tr>
         `;
@@ -2467,46 +2720,51 @@
     }
 
     // =========================================================================
-    // 9. 视图 4：实战攻击链沙盘
+    // 9. 视图 4：实战攻击链推演沙盘 (renderChainView)
     // =========================================================================
     function renderChainView() {
-      document.getElementById('chain-tabs').innerHTML = ATTACK_CHAINS.map((c, i) => `
-        <button class="chain-tab ${i === activeChainIdx ? 'active' : ''}" onclick="selectChain(${i})">${escapeHtml(c.name)}</button>
+      if (activeChainIdx < 0 || activeChainIdx >= ATTACK_CHAINS.length) activeChainIdx = 0;
+      const chain = ATTACK_CHAINS[activeChainIdx];
+      if (chainStep < 0 || chainStep >= chain.steps.length) chainStep = 0;
+
+      document.getElementById('chain-tabs').innerHTML = ATTACK_CHAINS.map((c, idx) => `
+        <button class="chain-tab ${idx === activeChainIdx ? 'active' : ''}" onclick="selectChain(${idx})">${escapeHtml(c.name)}</button>
       `).join('');
 
-      const c = ATTACK_CHAINS[activeChainIdx];
       document.getElementById('chain-board').innerHTML = `
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;">
           <div>
-            <h2 style="font-size:15.5px;color:#fff;">${escapeHtml(c.name)}</h2>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">${escapeHtml(c.desc)}</p>
+            <h2 style="font-size:15px;font-weight:700;color:#fff;">${escapeHtml(chain.name)}</h2>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">${escapeHtml(chain.desc)}</p>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button class="btn" onclick="stepChain(-1)">上一步</button>
             <button class="btn btn-cyan" onclick="stepChain(1)">下一步</button>
-            <button class="btn btn-amber" onclick="togglePlayChain()">${chainTimer ? '⏸ 暂停' : '▶ 自动推演'}</button>
+            <button class="btn btn-amber" onclick="togglePlayChain()">${chainTimer ? '⏸ 暂停推演' : '▶ 自动推演'}</button>
             <button class="btn" onclick="resetChain()">重置</button>
           </div>
         </div>
         <div class="chain-steps">
-          ${c.steps.map((s, idx) => {
+          ${chain.steps.map((s, idx) => {
             const reached = idx <= chainStep;
             const cur = idx === chainStep;
+            const d = detailIndex[s.detailId];
+            const toolBtns = (s.tools || []).map(tid => toolIndex[tid]).filter(Boolean)
+              .map(t => `<button class="btn btn-purple" style="padding:2px 6px;font-size:10.5px;font-family:var(--font-mono);" onclick="event.stopPropagation();openDrawer('tool','${t.id}')">${escapeHtml(t.name)}</button>`)
+              .join('');
             return `
               <div class="step-card ${reached ? 'reached' : ''} ${cur ? 'current' : ''}" onclick="openDrawer('detail','${s.detailId}')">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <span style="font-size:11px;font-family:var(--font-mono);color:#67e8f9;font-weight:700;">STEP ${idx + 1}</span>
-                    <button class="btn" style="padding:2px 6px;font-size:10px;" onclick="event.stopPropagation();locateInTree('${s.detailId}')">拓扑定位</button>
+                    <span style="font-size:10.5px;color:${d ? d.stageColor : '#94a3b8'};font-family:var(--font-mono);">${d ? escapeHtml(d.stageId) : ''}</span>
                   </div>
                   <div style="font-size:13.5px;font-weight:700;color:#fff;">${escapeHtml(s.title)}</div>
                   <p style="font-size:12px;color:var(--text-muted);margin-top:5px;line-height:1.5;">${escapeHtml(s.desc)}</p>
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">
-                    ${s.tools.map(tid => toolIndex[tid] ? `<span class="tool-tag" style="padding:2px 6px;cursor:pointer;" onclick="event.stopPropagation();openDrawer('tool','${tid}')">${escapeHtml(toolIndex[tid].name)}</span>` : '').join('')}
-                  </div>
+                  ${toolBtns ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;">${toolBtns}</div>` : ''}
                 </div>
                 <div>
-                  ${s.intercept ? `<div class="intercept-badge">🛡️ ${escapeHtml(s.note)}</div>` : '<span style="font-size:11px;color:var(--text-dim);">点击查看底层细节与检测逻辑 →</span>'}
+                  ${s.intercept ? `<div class="intercept-badge">🛡️ ${escapeHtml(s.note)}</div>` : '<span style="font-size:11px;color:var(--text-dim);">点击卡片查看底层机理与检测思路 →</span>'}
                 </div>
               </div>
             `;
@@ -2515,23 +2773,51 @@
       `;
     }
 
-    function selectChain(i) { stopChainPlay(); activeChainIdx = i; chainStep = 0; renderChainView(); }
-    function stepChain(delta) { chainStep = Math.max(0, Math.min(ATTACK_CHAINS[activeChainIdx].steps.length - 1, chainStep + delta)); renderChainView(); }
-    function resetChain() { stopChainPlay(); chainStep = 0; renderChainView(); }
-    function stopChainPlay() { if (chainTimer) { clearInterval(chainTimer); chainTimer = null; } }
+    function selectChain(idx) {
+      stopChainPlay();
+      activeChainIdx = idx;
+      chainStep = 0;
+      renderChainView();
+    }
+
+    function stepChain(delta) {
+      const len = ATTACK_CHAINS[activeChainIdx].steps.length;
+      chainStep = Math.max(0, Math.min(len - 1, chainStep + delta));
+      renderChainView();
+    }
+
+    function resetChain() {
+      stopChainPlay();
+      chainStep = 0;
+      renderChainView();
+    }
+
+    function stopChainPlay() {
+      if (chainTimer) { clearInterval(chainTimer); chainTimer = null; }
+    }
+
     function togglePlayChain() {
-      if (chainTimer) { stopChainPlay(); renderChainView(); return; }
+      if (chainTimer) {
+        stopChainPlay();
+        renderChainView();
+        return;
+      }
       const len = ATTACK_CHAINS[activeChainIdx].steps.length;
       if (chainStep >= len - 1) chainStep = 0;
       chainTimer = setInterval(() => {
-        if (chainStep < len - 1) { chainStep++; renderChainView(); }
-        else { stopChainPlay(); renderChainView(); }
-      }, 1600);
+        if (chainStep < len - 1) {
+          chainStep++;
+          renderChainView();
+        } else {
+          stopChainPlay();
+          renderChainView();
+        }
+      }, 1500);
       renderChainView();
     }
 
     // =========================================================================
-    // 10. 视图 5：反 EDR 5 层对抗 & Elastic 补盲总览
+    // 10. 视图 5：反 EDR 6 层架构对抗 & 高强度对抗速查
     // =========================================================================
     function renderAntiEdrView() {
       document.getElementById('layer-stack').innerHTML = ANTI_EDR_LAYERS.map(l => `
@@ -2548,14 +2834,14 @@
         </div>
       `).join('');
 
-      const gaps = Object.values(detailIndex).filter(d => d.isGap);
-      document.getElementById('gap-list-count').textContent = gaps.length;
-      document.getElementById('gap-grid').innerHTML = gaps.map(d => `
-        <div class="gap-card">
+      const highEvasion = Object.values(detailIndex).filter(d => d.antiEdr >= 5);
+      document.getElementById('high-evasion-count').textContent = highEvasion.length;
+      document.getElementById('gap-grid').innerHTML = highEvasion.map(d => `
+        <div class="gap-card" style="border-left-color:${d.stageColor};">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
               <span style="font-size:10.5px;color:${d.stageColor};font-weight:600;">${escapeHtml(d.stageName)}</span>
-              <span class="gap-tag">Elastic 补盲</span>
+              <span class="meta-pill" style="color:#fda4af;border-color:rgba(244,63,94,0.45);font-size:10px;">反EDR 5★</span>
             </div>
             <div style="font-size:13px;font-weight:700;color:#fff;margin-top:4px;">${escapeHtml(d.name)}</div>
             <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;line-height:1.45;">${escapeHtml(d.summary)}</div>
@@ -2587,7 +2873,6 @@
         badgesEl.innerHTML = `
           <span class="meta-pill" style="color:${d.stageColor};border-color:${d.stageColor}66;font-weight:700;">${escapeHtml(d.stageName)}</span>
           <span class="meta-pill">${escapeHtml(d.mitre)}</span>
-          ${d.isGap ? '<span class="gap-tag" style="padding:2px 6px;">Elastic 补盲</span>' : ''}
         `;
         titleEl.textContent = d.name;
         subEl.textContent = `所属技术族：${d.groupName}`;
@@ -2603,7 +2888,7 @@
             <div class="sec-box">${escapeHtml(d.mech)}</div>
           </div>
           <div>
-            <div class="sec-title" style="color:#fcd34d;"><span>🟡 Elastic Security / EDR 检测逻辑</span></div>
+            <div class="sec-title" style="color:#fcd34d;"><span>🟡 EDR 检测逻辑与规则思路</span></div>
             <div class="sec-box">${escapeHtml(d.elastic)}</div>
           </div>
           <div>
@@ -2664,7 +2949,7 @@
       const noteEl = document.getElementById('d-note');
       noteEl.oninput = e => {
         notesMap[id] = e.target.value;
-        localStorage.setItem(STORE_NOTE, JSON.stringify(notesMap));
+        safeSaveJSON(STORE_NOTE, notesMap);
         const b = document.getElementById('note-saved');
         b.style.opacity = '1';
         clearTimeout(nt);
@@ -2724,7 +3009,7 @@
     function setNodeStatus(st) {
       if (!activeDrawer.id) return;
       statusMap[activeDrawer.id] = st;
-      localStorage.setItem(STORE_ST, JSON.stringify(statusMap));
+      safeSaveJSON(STORE_ST, statusMap);
       updateTopStats();
       openDrawer(activeDrawer.type, activeDrawer.id);
       refreshCurrentView();
@@ -2741,7 +3026,7 @@
     function toggleActiveStar() {
       if (!activeDrawer.id) return;
       if (starSet.has(activeDrawer.id)) starSet.delete(activeDrawer.id); else starSet.add(activeDrawer.id);
-      localStorage.setItem(STORE_STAR, JSON.stringify([...starSet]));
+      safeSaveJSON(STORE_STAR, [...starSet]);
       updateStarBtn();
       refreshCurrentView();
     }
@@ -2777,16 +3062,16 @@
         filename = `red_team_taxonomy_v4_${date}.json`;
         mime = 'application/json;charset=utf-8';
       } else if (fmt === 'md') {
-        const lines = ['# 攻击方战术技术、Elastic 补盲与开源工具特征全景图谱 v4.0', '', `导出日期：${date} · 共 12 阶段 / ${totalL4} 细节 / ${TOOLS.length} 工具`, ''];
+        const lines = ['# 攻击方战术技术与开源工具特征全景图谱 v4.0', '', `导出日期：${date} · 共 12 阶段 / ${totalL4} 细节 / ${TOOLS.length} 工具`, ''];
         TAXONOMY.forEach(st => {
           lines.push(`## ${st.name}`, '');
           st.groups.forEach(g => {
             lines.push(`### ${g.name}`, '');
             g.details.forEach(x => {
               const d = detailIndex[x.id];
-              lines.push(`#### ${d.name} (${d.mitre}${d.isGap ? ' | Elastic补盲' : ''} | ${getStatusLabel(getStatus(d.id), false)})`);
+              lines.push(`#### ${d.name} (${d.mitre} | ${getStatusLabel(getStatus(d.id), false)})`);
               lines.push(`- **底层机理**：${d.mech}`);
-              lines.push(`- **Elastic / EDR 检测**：${d.elastic}`);
+              lines.push(`- **EDR 检测逻辑**：${d.elastic}`);
               lines.push(`- **遥测采集点**：${d.telemetry}`);
               if (d.tools.length) lines.push(`- **代表性开源工具**：${d.tools.map(t => t.name).join('、')}`);
               if (notesMap[d.id]) lines.push(`- **研发笔记**：${notesMap[d.id]}`);
@@ -2824,67 +3109,80 @@
     // =========================================================================
     // 13. 初始化事件绑定
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      updateTopStats();
-      renderTree(true);
-
-      const canvas = document.getElementById('tree-canvas');
-      canvas.addEventListener('mousedown', e => {
-        if (e.target.closest('.tree-node')) return;
-        isDragging = true;
-        dragStart = { x: e.clientX - tf.x, y: e.clientY - tf.y };
-      });
-      window.addEventListener('mousemove', e => {
-        if (!isDragging) return;
-        tf.x = e.clientX - dragStart.x;
-        tf.y = e.clientY - dragStart.y;
-        applyTransform();
-      });
-      window.addEventListener('mouseup', () => isDragging = false);
-      canvas.addEventListener('wheel', e => {
-        e.preventDefault();
-        const r = canvas.getBoundingClientRect();
-        zoomTree(e.deltaY < 0 ? 1.1 : 0.9, e.clientX - r.left, e.clientY - r.top);
-      }, { passive: false });
-
-      // 触屏单指拖拽支持
-      canvas.addEventListener('touchstart', e => {
-        if (e.touches.length === 1 && !e.target.closest('.tree-node')) {
-          isDragging = true;
-          dragStart = { x: e.touches[0].clientX - tf.x, y: e.touches[0].clientY - tf.y };
-        }
-      }, { passive: true });
-      canvas.addEventListener('touchmove', e => {
-        if (!isDragging || e.touches.length !== 1) return;
-        tf.x = e.touches[0].clientX - dragStart.x;
-        tf.y = e.touches[0].clientY - dragStart.y;
-        applyTransform();
-      }, { passive: true });
-      canvas.addEventListener('touchend', () => isDragging = false);
-
-      document.getElementById('tree-search').addEventListener('input', e => {
-        treeSearch = e.target.value;
+    function initApp() {
+      try {
+        updateTopStats();
         renderTree(true);
-      });
-      document.getElementById('mx-search').addEventListener('input', renderMatrix);
-      document.getElementById('hub-search').addEventListener('input', renderHub);
 
-      document.addEventListener('keydown', e => {
-        const tag = (e.target && e.target.tagName) || '';
-        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-        if (e.key === 'Escape') {
-          if (activeDrawer.id) closeDrawer();
-          else if (isFullscreen) toggleFullscreen(false);
-        } else if ((e.key === 'f' || e.key === 'F') && !typing && currentView === 'tree') {
+        const canvas = document.getElementById('tree-canvas');
+        canvas.addEventListener('mousedown', e => {
+          if (e.target.closest('.tree-node')) return;
+          isDragging = true;
+          dragStart = { x: e.clientX - tf.x, y: e.clientY - tf.y };
+        });
+        window.addEventListener('mousemove', e => {
+          if (!isDragging) return;
+          tf.x = e.clientX - dragStart.x;
+          tf.y = e.clientY - dragStart.y;
+          applyTransform();
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+        canvas.addEventListener('wheel', e => {
           e.preventDefault();
-          toggleFullscreen();
-        }
-      });
+          const r = canvas.getBoundingClientRect();
+          zoomTree(e.deltaY < 0 ? 1.1 : 0.9, e.clientX - r.left, e.clientY - r.top);
+        }, { passive: false });
 
-      window.addEventListener('resize', () => {
-        if (currentView === 'tree') fitTree();
-      });
-    });
+        // 触屏单指拖拽支持
+        canvas.addEventListener('touchstart', e => {
+          if (e.touches.length === 1 && !e.target.closest('.tree-node')) {
+            isDragging = true;
+            dragStart = { x: e.touches[0].clientX - tf.x, y: e.touches[0].clientY - tf.y };
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchmove', e => {
+          if (!isDragging || e.touches.length !== 1) return;
+          tf.x = e.touches[0].clientX - dragStart.x;
+          tf.y = e.touches[0].clientY - dragStart.y;
+          applyTransform();
+        }, { passive: true });
+        canvas.addEventListener('touchend', () => isDragging = false);
+
+        document.getElementById('tree-search').addEventListener('input', e => {
+          treeSearch = e.target.value;
+          renderTree(true);
+        });
+        document.getElementById('mx-search').addEventListener('input', renderMatrix);
+        document.getElementById('hub-search').addEventListener('input', renderHub);
+
+        document.addEventListener('keydown', e => {
+          const tag = (e.target && e.target.tagName) || '';
+          const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+          if (e.key === 'Escape') {
+            if (activeDrawer.id) closeDrawer();
+            else if (isFullscreen) toggleFullscreen(false);
+          } else if ((e.key === 'f' || e.key === 'F') && !typing && currentView === 'tree') {
+            e.preventDefault();
+            toggleFullscreen();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (currentView === 'tree') fitTree();
+        });
+      } catch (err) {
+        const vp = document.getElementById('tree-viewport');
+        if (vp) {
+          vp.innerHTML = `<text x="40" y="90" fill="#fda4af" font-size="14">初始化异常: ${escapeHtml(err.message || String(err))}</text>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
